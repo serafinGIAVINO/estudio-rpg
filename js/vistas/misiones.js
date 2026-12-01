@@ -81,7 +81,7 @@ function htmlPlan(perfil, hoy, semana) {
       <p class="plan-resumen__nombre">${esc(plan.nombre || 'Plan de estudio')}</p>
       <p class="plan-resumen__semana">${texto}</p>
       ${total ? htmlBarra({ clave: 'plan', valor, tipo: 'plan', etiqueta: 'Avance del plan', actual: Math.max(0, Math.min(semana, total)), max: total }) : ''}
-      <p class="nota">Cada tema tachado da <strong>+${XP_POR_QUEST} XP</strong>. El lápiz abre tus apuntes del tema.</p>
+      <p class="nota">Cada tema tachado da <strong>+${XP_POR_QUEST} XP</strong>. El lápiz abre la lección del tema, tus apuntes y el botón para practicar.</p>
     </div>`;
 }
 

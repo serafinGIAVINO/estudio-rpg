@@ -28,8 +28,8 @@ export function htmlQuest(perfil, q, { mostrarMateria = false } = {}) {
         </span>
       </label>
       <button type="button" class="boton-icono quest__abrir ${tieneApunte ? 'quest__abrir--con-apunte' : ''}"
-              data-abrir-quest="${esc(q.id)}" title="${tieneApunte ? 'Ver apuntes' : 'Escribir apuntes'}"
-              aria-label="${tieneApunte ? 'Ver apuntes' : 'Escribir apuntes'}: ${esc(q.titulo)}">${icono('pluma')}</button>
+              data-abrir-quest="${esc(q.id)}" title="Lección y apuntes"
+              aria-label="Lección y apuntes: ${esc(q.titulo)}${tieneApunte ? ' (tiene apunte)' : ''}">${icono('pluma')}</button>
     </li>`;
 }
 

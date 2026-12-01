@@ -5,6 +5,12 @@ Cada minuto de estudio da **XP**, con XP subís de **nivel**, tus materias son *
 cada tema del plan es una **quest** y los parciales son **jefes** a los que les bajás la vida estudiando.
 Lo más importante: la **racha** de días seguidos.
 
+Además de registrar lo que estudiás, adentro hay material para estudiar:
+
+- **Entrenamiento:** ejercicios generados al azar y corregidos al instante, con la resolución paso a paso.
+- **Lecciones:** teoría corta y ejemplos resueltos dentro de cada quest del plan.
+- **Cartas:** flashcards con repaso espaciado (sistema Leitner).
+
 Hecha con HTML, CSS y JavaScript puro (módulos ES), sin frameworks ni herramientas de build.
 Los datos se guardan en el navegador (`localStorage`).
 
@@ -12,7 +18,7 @@ Los datos se guardan en el navegador (`localStorage`).
 
 ### Correrla en la compu
 
-Los módulos ES y la carga del plan (`fetch`) **no funcionan abriendo `index.html` con doble clic** (`file://`).
+Los módulos ES y la carga de los JSON (`fetch`) **no funcionan abriendo `index.html` con doble clic** (`file://`).
 Hace falta un servidor local; Python trae uno:
 
 ```bash
@@ -32,24 +38,65 @@ Una vez publicada en GitHub Pages, abrila en el navegador del celu y usá
 | Pantalla | Para qué |
 |---|---|
 | **Inicio** | Tu nivel y XP, la racha (actual y récord), el botón **Registrar sesión**, los temas de esta semana, el próximo jefe y el calendario de racha (tocá un día para ver qué estudiaste). |
-| **Misiones** | El plan por materia y por semana. Tachá un tema para ganar XP extra. El lápiz abre tus **apuntes** del tema (con formato tipo markdown). |
+| **Misiones** | El plan por materia y por semana. Tachá un tema para ganar XP extra. El lápiz abre la **lección** del tema, tus **apuntes** y los botones para **practicar**. |
+| **Entrenar** | Ejercicios al azar de Orga, Mate 1 y CADP, en tres niveles. Si te equivocás, ves la resolución paso a paso. |
+| **Cartas** | Flashcards con repaso espaciado. Mazos precargados de las 3 materias y los tuyos propios. |
 | **Foco** | Modo concentración (Pomodoro): 25 min de estudio y 5 de descanso, configurable. Al terminar el bloque, la sesión se registra sola. |
 | **Jefes** | Cargá tus parciales (materia, nombre, fecha y vida) y mirá cómo les bajás la vida. |
 | **Logros** | Estadísticas e insignias desbloqueadas y por desbloquear. |
 | **Ajustes** | Jugadores (perfiles), materias, fechas del plan, ajustes del Pomodoro y **backup**. |
 
+En el celu, Jefes, Logros y Ajustes están en el botón **Más** de la barra de abajo.
+
 ## Reglas del juego
 
 - **XP:** 1 minuto de estudio = 10 XP. Completar una quest = 150 XP (si la destildás, se descuenta).
+  Ejercicio bien resuelto: 15 / 25 / 40 XP (fácil / medio / difícil). Flashcard acertada: 10 XP.
 - **Niveles:** pasar del nivel *n* al siguiente cuesta `400 · n^1.25` XP (redondeado). Cada nivel pide un poco más.
-  Con unos 90 minutos por día, al final del verano se llega más o menos al nivel 15.
 - **Rangos y avatar:** Novato (1), Aprendiz (3, bufanda), Estudioso (5, libro), Erudito (8, capa),
   Maestro (12, corona) y Leyenda (20, aura).
-- **Racha:** días seguidos con al menos una sesión. Si hoy todavía no estudiaste, la racha sigue viva
-  hasta medianoche (y la app te avisa). Si un día no estudiás, se corta.
-- **Jefes:** la vida baja con la XP que ganás **en esa materia** hasta la fecha del parcial (1 XP = 1 de daño).
-  Si una materia tiene dos parciales, el segundo solo recibe la XP ganada después del primero.
-  Si lo invocás después de haber estudiado, ya arranca con daño: esa XP también cuenta.
+- **Racha:** días seguidos con al menos una sesión registrada. Si hoy todavía no estudiaste, la racha sigue viva
+  hasta medianoche (y la app te avisa). Los ejercicios y las cartas dan XP, pero **no cuentan para la racha**:
+  para eso registrá la sesión (o usá el modo Foco).
+- **Jefes:** la vida baja con **toda** la XP que ganás en esa materia hasta la fecha del parcial (1 XP = 1 de daño),
+  incluida la de ejercicios y cartas. Si una materia tiene dos parciales, el segundo solo recibe la XP ganada después del primero.
+
+## Entrenamiento
+
+| Materia | Tipos de ejercicio |
+|---|---|
+| Org. de Computadoras | Conversiones entre bases · Representación en BSS, BCS, Ca1, Ca2 y exceso (codificar, decodificar, rangos) · Suma y resta con flags Z, N, C y V |
+| Matemática 1 | Tablas de verdad (tautología, contradicción o contingencia) · Operaciones entre conjuntos |
+| CADP | ¿Qué imprime? con estructuras de control y vectores · ¿Qué imprime? con procedimientos, funciones y parámetros |
+
+- Algunos tipos tienen **variantes** para practicar un subtema (por ejemplo, "Solo Ca1 y Ca2" o "Solo restas").
+- Con el teclado: **Enter** comprueba y **Enter** otra vez pasa al siguiente.
+- Para las flags se usa la convención de la cátedra: en la resta, **C indica préstamo (borrow)**.
+- Se puede abrir un ejercicio exacto con la URL: `#/entrenar?tipo=oc-aritmetica&nivel=2&variante=resta&semilla=123`.
+  La misma semilla genera siempre el mismo ejercicio (sirve para compartirlo).
+
+## Cartas (flashcards)
+
+Cada carta está en una de 5 **cajas**. Si la sabés sube de caja y vuelve más tarde; si no, vuelve a la caja 1.
+
+| Caja | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Vuelve en | 1 día | 2 días | 4 días | 8 días | 16 días |
+
+- **Repasar lo de hoy** junta las cartas que te tocan de todos los mazos. **Combatir** en un mazo suma también algunas cartas nuevas.
+- Las que fallás vuelven al final del combate (esa segunda vez es práctica y no da XP).
+- Teclado: **Espacio** da vuelta la carta, **1** = no la sabía, **2** = la sabía.
+- Podés crear tus mazos o importarlos desde un JSON:
+
+```json
+{
+  "nombre": "Microeconomía",
+  "materia": "micro",
+  "tarjetas": [
+    { "frente": "¿Qué es la elasticidad precio?", "dorso": "La variación % de la cantidad ante una variación % del precio." }
+  ]
+}
+```
 
 ## Tus datos y el backup
 
@@ -61,12 +108,20 @@ En **Ajustes → Backup**:
 - **Exportar backup:** descarga un `.json` con todos los jugadores. Guardalo en Drive, por ejemplo una vez por semana.
 - **Importar backup:** carga ese archivo. Los jugadores con el mismo id se reemplazan por la versión del archivo.
 
-Así también podés pasar tus datos de la compu al celu.
+Los datos tienen una **versión** (`VERSION_DATOS`, hoy 2). Al abrir la app, los perfiles de versiones anteriores
+se actualizan solos (ver `migrar()` en `js/nucleo/almacenamiento.js`), así que un backup viejo también se puede importar.
 
-## Planes de estudio (JSON)
+## Contenido editable (JSON)
 
-El plan inicial está en [`data/plan-serafin.json`](data/plan-serafin.json). Se puede editar a mano o
-copiar para armar otro, por ejemplo uno de Economía, e importarlo desde **Ajustes → Importar plan**.
+| Archivo | Qué es |
+|---|---|
+| `data/plan-serafin.json` | Plan de estudio precargado (materias, quests por semana y fechas). |
+| `data/lecciones/<materia>.json` | Lecciones: teoría, ejemplos resueltos y botones para practicar. |
+| `data/mazos/<materia>.json` | Mazos de flashcards precargados. |
+
+### Plan de estudio
+
+Se puede copiar para armar otro (por ejemplo, uno de Economía) e importarlo desde **Ajustes → Importar plan**.
 
 ```json
 {
@@ -77,7 +132,6 @@ copiar para armar otro, por ejemplo uno de Economía, e importarlo desde **Ajust
     {
       "id": "micro",
       "nombre": "Microeconomía",
-      "nombreLargo": "Microeconomía I",
       "color": "#5b9dff",
       "quests": [
         { "semanas": [1, 2], "titulo": "Oferta y demanda" },
@@ -89,39 +143,55 @@ copiar para armar otro, por ejemplo uno de Economía, e importarlo desde **Ajust
 ```
 
 - `semanas: [desde, hasta]`: la semana 1 es la que arranca en `inicio`.
-- Si una materia con el mismo `id` ya existe, se reutiliza y no se duplican sus temas.
 - Para ofrecer el plan al crear un jugador, agregalo a `PLANTILLAS` en `js/nucleo/plan.js`.
+
+### Lecciones
+
+```json
+{
+  "id": "oc-exceso",
+  "mazo": "oc-basico",
+  "titulo": "Enteros: exceso",
+  "quests": ["Enteros: exceso"],
+  "teoria": ["línea en markdown", "otra línea"],
+  "ejemplos": [{ "titulo": "…", "enunciado": ["…"], "resolucion": ["…"] }],
+  "practicar": [{ "texto": "Exceso (medio)", "tipo": "oc-representacion", "nivel": 2, "variante": "exceso" }]
+}
+```
+
+- Una lección se muestra en las quests cuyo **título** coincide con alguno de `quests`.
+- La teoría se escribe como una **lista de líneas** (en JSON no se pueden poner saltos de línea dentro de un texto).
+- El markdown admite `# títulos`, `**negrita**`, `*cursiva*`, `` `código` ``, listas, citas, bloques de código y tablas.
 
 ## Cómo está organizado el código
 
 ```
 index.html               Esqueleto: barra superior, navegación y <main id="vista">
 css/estilos.css          Todo el diseño (variables, componentes, pantallas, animaciones)
-data/plan-serafin.json   Plan de estudio precargado
+data/                    Contenido editable: plan, lecciones y mazos (JSON)
+tests/                   Tests automáticos (node:test)
 js/
-  main.js                Arranque, ruteo por #hash, eventos del juego → efectos, reloj del Pomodoro
-  nucleo/                REGLAS DEL JUEGO (no tocan el HTML; se pueden probar con Node)
+  main.js                Arranque, ruteo por #hash (con parámetros), eventos del juego → efectos, reloj del Pomodoro
+  nucleo/                REGLAS DEL JUEGO (no tocan el HTML; se prueban con Node)
     estado.js            Perfil activo + eventos (on/emit) + cambiar(): única forma de modificar datos
     almacenamiento.js    localStorage por perfil, versión de datos, migraciones, backup
     juego.js             Acciones del jugador; la XP entra SOLO por acá (darXP → xpLog)
-    xp.js                XP por minuto/quest, curva de niveles, rangos
-    racha.js             Racha actual y récord (se calculan a partir de las sesiones)
-    jefes.js             Daño y estado de cada jefe
-    logros.js            Lista de logros y estadísticas
+    xp.js, racha.js      XP, niveles, rangos y racha
+    jefes.js, logros.js  Daño a jefes; lista de logros y estadísticas
     pomodoro.js          Modo concentración con hora real (finTs) y fases
-    plan.js              Cargar/aplicar planes JSON, semanas del plan
-    perfiles.js          Crear, renombrar y borrar jugadores
-    consultas.js         Consultas de solo lectura (materia por id, quests de la semana…)
-    fechas.js, util.js   Fechas en hora local ("AAAA-MM-DD") y utilidades
-  ui/                    PIEZAS VISUALES reutilizables
-    pixeles.js           Mini motor de pixel art: sprites escritos como texto → SVG
-    avatar.js, iconos.js Avatar por rango, íconos 8x8, llama de la racha, sprite de jefe
-    barra.js             Barras de progreso animadas
-    fx.js                +XP flotante, toasts, celebraciones (en cola)
-    sonido.js            Campana suave con Web Audio (programada por adelantado)
-    markdown.js          Markdown → HTML (escapando primero, para que sea seguro)
-    dom.js               esc(), diálogos, confirmar, descargar/leer JSON
-  vistas/                UNA PANTALLA POR ARCHIVO: render(raiz) arma el HTML y conecta eventos
+    plan.js, perfiles.js Planes JSON y semanas; jugadores
+    lecciones.js         Carga de lecciones y búsqueda por quest
+    flashcards.js        Sistema Leitner: cajas, sesiones, mazos
+    ejercicios/          GENERADORES DE EJERCICIOS
+      motor.js           Registro de tipos, generación con semilla y corrección (normalizadores)
+      azar.js            Números al azar con semilla (mulberry32)
+      formato.js         Bits, bases, superíndices
+      oc-*.js            Orga: bases, representación, aritmética y flags
+      mate-*.js          Mate 1: tablas de verdad y conjuntos
+      cadp-programas.js  CADP: plantillas de programas Pascal con su salida y su traza
+      index.js           Importa todos los tipos (acá se agrega uno nuevo)
+  ui/                    PIEZAS VISUALES reutilizables (pixel art, avatar, íconos, barras, efectos, sonido, markdown, diálogos)
+  vistas/                UNA PANTALLA POR ARCHIVO: render(raiz, parametros) arma el HTML y conecta eventos
 ```
 
 ### Ideas clave
@@ -129,20 +199,37 @@ js/
 1. **Separar reglas de pantalla.** `nucleo/` no conoce el HTML: avisa con eventos (`'xp'`, `'nivel'`, `'logro'`…)
    y `main.js` decide qué animación mostrar.
 2. **Un solo lugar para modificar datos:** `cambiar(fn)` guarda en localStorage y avisa que hay que redibujar.
-3. **La XP es un registro, no un número.** Cada ganancia es una entrada en `xpLog` con una referencia a lo que la generó.
-   Por eso borrar una sesión descuenta su XP, y por eso los jefes pueden calcular la XP de una materia entre dos fechas.
-4. **Todo lo que escribe el usuario pasa por `esc()`** antes de entrar al HTML.
-5. **El Pomodoro usa la hora real:** se guarda cuándo termina el bloque (`finTs`), no se cuentan segundos.
+3. **La XP es un registro, no un número.** Cada ganancia es una entrada en `xpLog` con su materia y una referencia
+   a lo que la generó. Ejercicios, cartas, sesiones y quests usan la misma puerta (`accionDeJuego` + `darXP`).
+4. **Los ejercicios son solo datos** (enunciado, campos con su respuesta y explicación), generados a partir de una **semilla**.
+   La corrección es genérica: normaliza lo que escribiste (espacios, mayúsculas, ceros a la izquierda) y compara.
+5. **Contenido separado del código:** lecciones, mazos y plan son JSON que se pueden corregir sin programar.
+6. **Todo lo que escribe el usuario pasa por `esc()`** antes de entrar al HTML; el markdown escapa primero y formatea después.
 
-### Cómo sumar cosas (v2 y v3)
+### Cómo sumar cosas
 
-- **Una pantalla nueva:** crear `js/vistas/combates.js` con `renderCombates(raiz)` y agregar una línea en `VISTAS` de `main.js`.
-  La navegación se arma sola.
-- **Una nueva fuente de XP** (flashcards, ejercicios, simulacros): llamar a `accionDeJuego(p => darXP(p, {...}))`
-  de `nucleo/juego.js`. Nivel, logros y jefes se actualizan solos.
-- **Datos nuevos en el perfil** (por ejemplo, mazos de flashcards): subir `VERSION_DATOS` en `almacenamiento.js`
-  y agregar la migración en `migrar()`.
+- **Un tipo de ejercicio nuevo:** crear `js/nucleo/ejercicios/mi-tipo.js` con `registrarTipo({ id, materia, titulo, descripcion, variantes, generar(nivel, azar, opciones) })`
+  e importarlo en `ejercicios/index.js`. La pantalla de Entrenamiento lo muestra sola. `generar` devuelve
+  `{ titulo, enunciado, campos: [{ id, etiqueta, formato, correcta }], explicacion }`; los formatos disponibles
+  están en `NORMALIZADORES` (`motor.js`). Sumá un test en `tests/`.
+- **Un programa Pascal nuevo** para "¿Qué imprime?": agregar una plantilla a `CONTROL` o `MODULOS` en `cadp-programas.js`.
+- **Una pantalla nueva:** crear `js/vistas/algo.js` con `render(raiz, parametros)` y agregar una línea en `VISTAS` de `main.js`.
+- **Datos nuevos en el perfil:** subir `VERSION_DATOS` en `almacenamiento.js` y agregar un bloque `if (version < N)` en `migrar()`.
 - **Un logro nuevo:** agregar un objeto a `LOGROS` en `nucleo/logros.js`.
+
+## Tests
+
+```bash
+npm test
+```
+
+No hace falta instalar nada: usa `node:test`, que viene con Node (18 o más). Los tests:
+
+- generan miles de ejercicios con semillas distintas y verifican cada respuesta con un **cálculo independiente**;
+- fijan la salida de cada programa Pascal (revisada a mano) para detectar cambios;
+- revisan que todas las quests del plan tengan lección, que los botones "Practicar" apunten a ejercicios que existen
+  y que los ejemplos resueltos coincidan con los cálculos;
+- prueban el sistema Leitner, la racha, los jefes y la migración de datos v1 → v2.
 
 ## Publicar en GitHub Pages
 
@@ -155,6 +242,6 @@ El archivo `.nojekyll` le indica a GitHub que sirva los archivos tal cual.
 
 ## Accesibilidad
 
-- Funciona con teclado (foco visible, diálogos nativos `<dialog>`, botones reales).
+- Funciona con teclado (foco visible, diálogos nativos `<dialog>`, botones reales, atajos en ejercicios y cartas).
 - Si el sistema tiene activado **reducir movimiento** (`prefers-reduced-motion`), se apagan las animaciones.
 - Textos largos con "Chakra Petch" a 17 px; la tipografía pixel se usa solo en títulos y números.
