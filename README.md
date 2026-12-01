@@ -37,16 +37,18 @@ Una vez publicada en GitHub Pages, abrila en el navegador del celu y usá
 
 | Pantalla | Para qué |
 |---|---|
-| **Inicio** | Tu nivel y XP, la racha (actual y récord), el botón **Registrar sesión**, los temas de esta semana, el próximo jefe y el calendario de racha (tocá un día para ver qué estudiaste). |
+| **Inicio** | Tu nivel y XP, la racha (actual y récord), los dos botones para estudiar (**Registrar sesión** y **Modo concentración**), los temas de esta semana, el próximo jefe (tocalo para ver todos) y el calendario de racha (tocá un día para ver qué estudiaste). |
 | **Misiones** | El plan por materia y por semana. Tachá un tema para ganar XP extra. El lápiz abre la **lección** del tema, tus **apuntes** y los botones para **practicar**. |
-| **Entrenar** | Ejercicios al azar de Orga, Mate 1 y CADP, en tres niveles. Si te equivocás, ves la resolución paso a paso. |
+| **Entrenar** | Ejercicios al azar de Orga, Mate 1 y CADP. Elegí el nivel arriba y tocá un tema. Si te equivocás, ves la resolución paso a paso. |
 | **Cartas** | Flashcards con repaso espaciado. Mazos precargados de las 3 materias y los tuyos propios. |
-| **Foco** | Modo concentración (Pomodoro): 25 min de estudio y 5 de descanso, configurable. Al terminar el bloque, la sesión se registra sola. |
+| **Foco** | Se abre desde Inicio. Modo concentración (Pomodoro): 25 min de estudio y 5 de descanso, configurable en el mismo formulario. Al terminar el bloque, la sesión se registra sola. Mientras corre, el tiempo se ve arriba. |
 | **Jefes** | Cargá tus parciales (materia, nombre, fecha y vida) y mirá cómo les bajás la vida. |
-| **Logros** | Estadísticas e insignias desbloqueadas y por desbloquear. |
-| **Ajustes** | Jugadores (perfiles), materias, fechas del plan, ajustes del Pomodoro y **backup**. |
+| **Logros** | **Todas tus estadísticas** e insignias desbloqueadas y por desbloquear. |
+| **Cómo funciona** | Las reglas del juego en un solo lugar. Cada pantalla tiene una línea corta con un enlace a su sección. |
+| **Ajustes** | Materias, fechas del plan y **backup**. |
 
-En el celu, Jefes, Logros y Ajustes están en el botón **Más** de la barra de abajo.
+- En el celu la barra de abajo tiene **Inicio · Misiones · Entrenar · Cartas · Más**; en **Más** están Jefes, Logros, Cómo funciona y Ajustes.
+- **Jugadores:** tocá tu nombre (arriba a la derecha) para cambiar de jugador, crear uno nuevo, renombrarte o borrar.
 
 ## Reglas del juego
 
@@ -69,7 +71,8 @@ En el celu, Jefes, Logros y Ajustes están en el botón **Más** de la barra de 
 | Matemática 1 | Tablas de verdad (tautología, contradicción o contingencia) · Operaciones entre conjuntos |
 | CADP | ¿Qué imprime? con estructuras de control y vectores · ¿Qué imprime? con procedimientos, funciones y parámetros |
 
-- Algunos tipos tienen **variantes** para practicar un subtema (por ejemplo, "Solo Ca1 y Ca2" o "Solo restas").
+- El **nivel** se elige una sola vez arriba y vale para todos los temas.
+- Algunos temas tienen **partes** para practicar por separado (por ejemplo, "Solo Ca1 y Ca2" o "Solo restas"): cada una es un botón.
 - Con el teclado: **Enter** comprueba y **Enter** otra vez pasa al siguiente.
 - Para las flags se usa la convención de la cátedra: en la resta, **C indica préstamo (borrow)**.
 - Se puede abrir un ejercicio exacto con la URL: `#/entrenar?tipo=oc-aritmetica&nivel=2&variante=resta&semilla=123`.
@@ -83,7 +86,7 @@ Cada carta está en una de 5 **cajas**. Si la sabés sube de caja y vuelve más 
 |---|---|---|---|---|---|
 | Vuelve en | 1 día | 2 días | 4 días | 8 días | 16 días |
 
-- **Repasar lo de hoy** junta las cartas que te tocan de todos los mazos. **Combatir** en un mazo suma también algunas cartas nuevas.
+- **Repasar lo de hoy** (aparece solo cuando te tocan cartas) junta las pendientes de todos los mazos. **Combatir** en un mazo suma también algunas cartas nuevas.
 - Las que fallás vuelven al final del combate (esa segunda vez es práctica y no da XP).
 - Teclado: **Espacio** da vuelta la carta, **1** = no la sabía, **2** = la sabía.
 - Podés crear tus mazos o importarlos desde un JSON:
@@ -192,6 +195,8 @@ js/
       index.js           Importa todos los tipos (acá se agrega uno nuevo)
   ui/                    PIEZAS VISUALES reutilizables (pixel art, avatar, íconos, barras, efectos, sonido, markdown, diálogos)
   vistas/                UNA PANTALLA POR ARCHIVO: render(raiz, parametros) arma el HTML y conecta eventos
+    ayuda.js             "Cómo funciona": las reglas, con los números leídos de las constantes del juego
+    jugadores.js         Diálogo de jugadores (se abre desde el chip con tu nombre)
 ```
 
 ### Ideas clave
