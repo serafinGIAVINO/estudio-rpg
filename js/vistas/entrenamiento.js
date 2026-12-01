@@ -16,6 +16,7 @@ import { markdownAHTML } from '../ui/markdown.js';
 
 let sesion = null;          // { tipoId, nivel, variante, ejercicio, respuestas, resultado, aciertos, intentos, combo, enfocar }
 let materiaElegida = 'oc';  // pestaña del vestuario
+let nivelElegido = 1;       // un solo nivel para todos los temas (se recuerda mientras usás la app)
 
 /** Nombre y color de una materia de ejercicios (los del jugador si la tiene). */
 function datosMateria(id) {
@@ -35,6 +36,7 @@ export function empezarSesion(tipoId, nivel = 1, variante = null, semilla = null
     aciertos: 0, intentos: 0, combo: 0, xpGanada: 0,
   };
   materiaElegida = tipo.materia;
+  nivelElegido = nivelValido;
   nuevoEjercicio(semilla);
   return true;
 }
@@ -69,31 +71,34 @@ function htmlVestuario(perfil) {
         }).join('')}
       </div>
 
+      <fieldset class="campo nivel-global">
+        <legend>Nivel</legend>
+        <div class="chips">
+          ${Object.entries(NIVELES).map(([n, nombre]) => `
+            <label class="chip-radio"><input type="radio" name="nivel" value="${n}" ${Number(n) === nivelElegido ? 'checked' : ''}>
+              <span>${nombre} · +${XP_POR_NIVEL[n]} XP</span></label>`).join('')}
+        </div>
+      </fieldset>
+
       <div class="lista-tipos">
         ${tiposDeEjercicio(materiaElegida).map((tipo) => {
           const stats = e.porTipo[tipo.id] ?? { aciertos: 0, intentos: 0 };
           const color = datosMateria(tipo.materia).color;
+          // Sin partes: un botón. Con partes: "Todo mezclado" + un botón por parte. Un toque y arranca.
+          const inicios = tipo.variantes.length
+            ? [{ id: '', nombre: 'Todo mezclado' }, ...tipo.variantes]
+            : [{ id: '', nombre: 'Entrenar' }];
           return `
-            <form class="panel tipo-ejercicio" data-tipo="${esc(tipo.id)}" style="--acento:${color};--color-materia:${color}">
+            <article class="panel tipo-ejercicio" style="--acento:${color};--color-materia:${color}">
               <h2 class="tipo-ejercicio__titulo">${esc(tipo.titulo)}</h2>
               <p class="tipo-ejercicio__descripcion">${esc(tipo.descripcion)}</p>
               <p class="nota">${stats.intentos ? `Tus aciertos: ${stats.aciertos} de ${stats.intentos}` : 'Todavía no lo practicaste.'}</p>
-              <fieldset class="campo">
-                <legend>Nivel</legend>
-                <div class="chips">
-                  ${tipo.niveles.map((n) => `
-                    <label class="chip-radio"><input type="radio" name="nivel" value="${n}" ${n === 1 ? 'checked' : ''}><span>${NIVELES[n]}</span></label>`).join('')}
-                </div>
-              </fieldset>
-              ${tipo.variantes.length ? `
-                <label class="campo"><span>Tema</span>
-                  <select name="variante">
-                    <option value="">Todo mezclado</option>
-                    ${tipo.variantes.map((v) => `<option value="${esc(v.id)}">${esc(v.nombre)}</option>`).join('')}
-                  </select>
-                </label>` : ''}
-              <button type="submit" class="boton boton--principal">${icono('espada')} Entrenar</button>
-            </form>`;
+              <div class="tipo-ejercicio__inicios">
+                ${inicios.map((v, i) => `
+                  <button type="button" class="boton ${i === 0 ? 'boton--principal' : 'boton--secundario'} boton--chico"
+                    data-tipo="${esc(tipo.id)}" data-variante="${esc(v.id)}">${i === 0 ? icono('espada') : ''} ${esc(v.nombre)}</button>`).join('')}
+              </div>
+            </article>`;
         }).join('')}
       </div>
     </div>`;
@@ -101,19 +106,23 @@ function htmlVestuario(perfil) {
 
 function conectarVestuario(raiz) {
   const pantalla = raiz.querySelector('.pantalla');
+  pantalla.addEventListener('change', (e) => {
+    if (e.target.name === 'nivel') nivelElegido = Number(e.target.value);
+  });
   pantalla.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-materia]');
-    if (!chip) return;
-    materiaElegida = chip.dataset.materia;
-    renderEntrenamiento(raiz);
-    raiz.querySelector(`[data-materia="${CSS.escape(materiaElegida)}"]`)?.focus();
-  });
-  pantalla.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const form = e.target;
-    empezarSesion(form.dataset.tipo, Number(form.nivel.value), form.variante?.value || null);
-    renderEntrenamiento(raiz);
-    window.scrollTo(0, 0);
+    if (chip) {
+      materiaElegida = chip.dataset.materia;
+      renderEntrenamiento(raiz);
+      raiz.querySelector(`[data-materia="${CSS.escape(materiaElegida)}"]`)?.focus();
+      return;
+    }
+    const inicio = e.target.closest('[data-tipo]');
+    if (inicio) {
+      empezarSesion(inicio.dataset.tipo, nivelElegido, inicio.dataset.variante || null);
+      renderEntrenamiento(raiz);
+      window.scrollTo(0, 0);
+    }
   });
 }
 

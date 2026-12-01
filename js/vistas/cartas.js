@@ -72,12 +72,12 @@ function htmlLista(perfil, mazos) {
         ${enlaceAyuda('Cada carta vuelve justo antes de que la olvides.', 'cartas')}
       </header>
 
-      <section class="panel panel--hoy" aria-labelledby="titulo-hoy">
-        <h2 class="titulo-seccion" id="titulo-hoy">Para hoy</h2>
-        <p class="hoy__numero"><span class="numero-pixel">${totalHoy}</span> ${totalHoy === 1 ? 'carta toca' : 'cartas tocan'} repaso hoy</p>
-        <button type="button" class="boton boton--principal" data-accion="repasar-hoy" ${totalHoy ? '' : 'disabled'}>${icono('cartas')} Repasar lo de hoy</button>
-        ${totalHoy ? '' : '<p class="nota">Elegí un mazo de abajo para aprender cartas nuevas.</p>'}
-      </section>
+      ${totalHoy ? `
+        <section class="panel panel--hoy" aria-labelledby="titulo-hoy">
+          <h2 class="titulo-seccion" id="titulo-hoy">Para hoy</h2>
+          <p class="hoy__numero"><span class="numero-pixel">${totalHoy}</span> ${totalHoy === 1 ? 'carta toca' : 'cartas tocan'} repaso hoy</p>
+          <button type="button" class="boton boton--principal" data-accion="repasar-hoy">${icono('cartas')} Repasar lo de hoy</button>
+        </section>` : ''}
 
       <div class="fila-botones">
         <button type="button" class="boton boton--secundario boton--chico" data-accion="nuevo-mazo">${icono('mas')} Nuevo mazo</button>

@@ -1015,7 +1015,8 @@ input[type="color"] {
 .tipo-ejercicio { display: grid; gap: 12px; }
 .tipo-ejercicio__titulo { font-family: var(--fuente-pixel); font-size: 13px; line-height: 1.5; color: var(--color-materia); }
 .tipo-ejercicio__descripcion { color: var(--texto-suave); }
-.tipo-ejercicio .boton { justify-self: start; }
+.tipo-ejercicio__inicios { display: flex; flex-wrap: wrap; gap: 8px; }
+.nivel-global .chip-radio span { min-height: 40px; font-size: .92rem; }
 
 /* Ejercicio */
 .entrenamiento__barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
