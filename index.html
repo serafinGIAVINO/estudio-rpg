@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover permite usar la zona del "notch" en celulares; lo compensamos con env(safe-area-inset-*) en el CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080f">
+  <meta name="description" content="App para estudiar todos los días como si fuera un RPG: XP, niveles, rachas, misiones y jefes.">
+  <title>Estudio RPG</title>
+
+  <!-- Ícono: un pequeño SVG pixelado embebido (una llama), así no dependemos de otro archivo -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff3e6c' d='M3 0h1v1h1v1h1v1h1v4H6v1H2V7H1V3h1V2h1z'/%3E%3Cpath fill='%23ffd23e' d='M3 4h2v3H3z'/%3E%3C/svg%3E">
+
+  <!-- Tipografías: "Press Start 2P" (pixel, solo títulos y números) y "Chakra Petch" (legible, para todo lo demás) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Press+Start+2P&display=swap">
+
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- type="module" habilita import/export. Los módulos se cargan "diferidos": se ejecutan cuando el HTML ya está listo. -->
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- Enlace para saltar la navegación con teclado (accesibilidad) -->
+  <a class="saltar" href="#vista">Saltar al contenido</a>
+
+  <div class="app">
+    <header class="barra-superior" id="barra-superior"></header>
+    <nav class="navegacion" id="navegacion" aria-label="Secciones"></nav>
+    <!-- Cada pantalla ("vista") se dibuja acá adentro desde JavaScript -->
+    <main class="vista" id="vista" tabindex="-1">
+      <p class="cargando">Cargando…</p>
+    </main>
+  </div>
+
+  <!-- Capa para animaciones flotantes (+XP) y avisos ("toasts"). aria-live hace que los lectores de pantalla los lean. -->
+  <div class="capa-fx" id="capa-fx" aria-live="polite"></div>
+
+  <noscript>
+    <p class="cargando">Esta app necesita JavaScript activado.</p>
+  </noscript>
+</body>
+</html>
