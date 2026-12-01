@@ -93,6 +93,31 @@ export function borrarSesion(id) {
   });
 }
 
+// ---------- Entrenamiento (ejercicios generados) ----------
+
+/**
+ * Registra un ejercicio respondido. Si es correcto da XP en su materia
+ * (si el jugador tiene esa materia; si no, la XP cuenta igual, pero sin materia).
+ */
+export function registrarEjercicio({ tipo, titulo, materia, correcto, xp, combo = 0 }) {
+  accionDeJuego((p) => {
+    const e = p.entrenamiento;
+    const porTipo = (e.porTipo[tipo] ??= { intentos: 0, aciertos: 0 });
+    e.intentos++;
+    porTipo.intentos++;
+    if (!correcto) return;
+    e.aciertos++;
+    porTipo.aciertos++;
+    e.mejorCombo = Math.max(e.mejorCombo, combo);
+    darXP(p, {
+      cantidad: xp,
+      materiaId: p.materias.some((m) => m.id === materia) ? materia : null,
+      motivo: `Ejercicio: ${titulo}`,
+      ref: `ejercicio:${nuevoId()}`,
+    });
+  }, 'entrenamiento');
+}
+
 // ---------- Quests ----------
 
 export function marcarQuest(questId, hecha) {

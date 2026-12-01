@@ -1,0 +1,9 @@
+{
+  "name": "estudio-rpg",
+  "private": true,
+  "description": "App para estudiar como si fuera un RPG. Sin dependencias: este archivo solo existe para correr los tests con `npm test`.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

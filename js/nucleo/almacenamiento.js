@@ -16,7 +16,7 @@ const clavePerfil = (id) => `${PREFIJO}:perfil:${id}`;
  * Versión del formato de los datos. Cuando en la v2 agreguemos, por ejemplo,
  * mazos de flashcards, la subimos a 2 y escribimos una migración en `migrar()`.
  */
-export const VERSION_DATOS = 1;
+export const VERSION_DATOS = 2;
 
 /** ¿Podemos usar localStorage? (en modo privado de algunos navegadores falla) */
 export function almacenamientoDisponible() {
@@ -59,6 +59,19 @@ export function crearPerfilVacio(nombre) {
     ajustes: { pomodoro: { estudio: 25, descanso: 5 }, sonido: true },
     foco: null,     // estado del modo concentración en curso (ver pomodoro.js)
     rachaRecord: 0, // guardamos el récord por si algún día borrás sesiones viejas
+    ...camposV2(),
+  };
+}
+
+/** Campos que se agregaron en la versión 2 de los datos. */
+function camposV2() {
+  return {
+    // Estadísticas del generador de ejercicios
+    entrenamiento: { intentos: 0, aciertos: 0, mejorCombo: 0, porTipo: {} },
+    // Flashcards: mazos creados por el jugador + progreso de cada carta (precargadas o propias)
+    //   propios:  [{ id, nombre, materiaId, tarjetas: [{ id, frente, dorso }] }]
+    //   progreso: { idCarta: { caja, proxima, aciertos, fallos } }
+    flashcards: { propios: [], progreso: {} },
   };
 }
 
@@ -85,10 +98,24 @@ export function normalizar(datos) {
   return migrar(perfil);
 }
 
-/** Acá van los cambios de formato entre versiones. */
+/**
+ * Cambios de formato entre versiones. Cada bloque lleva un perfil de la versión N a la N+1,
+ * y se aplican en orden: un perfil de la v1 pasa por todos los bloques que le faltan.
+ */
 function migrar(perfil) {
-  // Ejemplo de cómo se vería en la v2:
-  // if (perfil.version < 2) { perfil.mazos = []; perfil.version = 2; }
+  const version = perfil.version ?? 1;
+
+  // v1 → v2: llegan el entrenamiento y las flashcards.
+  // (normalizar() ya completa los campos que faltan con los valores por defecto,
+  //  pero acá también nos aseguramos de que las partes internas estén completas.)
+  if (version < 2) {
+    const nuevos = camposV2();
+    perfil.entrenamiento = { ...nuevos.entrenamiento, ...(perfil.entrenamiento ?? {}) };
+    perfil.flashcards = { ...nuevos.flashcards, ...(perfil.flashcards ?? {}) };
+  }
+
+  // v2 → v3: el día que cambie el formato otra vez, va acá un bloque `if (version < 3) { … }`.
+
   perfil.version = VERSION_DATOS;
   return perfil;
 }
