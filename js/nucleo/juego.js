@@ -15,6 +15,7 @@ import { XP_POR_MINUTO, XP_POR_QUEST, xpTotal, nivelDesdeXP } from './xp.js';
 import { calcularRacha } from './racha.js';
 import { estadoJefe } from './jefes.js';
 import { logrosNuevos } from './logros.js';
+import { siguienteEstado, XP_POR_CARTA } from './flashcards.js';
 
 /** Agrega una entrada al registro de XP. */
 export function darXP(perfil, { cantidad, materiaId = null, motivo, ref = null, fecha = hoyISO() }) {
@@ -116,6 +117,67 @@ export function registrarEjercicio({ tipo, titulo, materia, correcto, xp, combo 
       ref: `ejercicio:${nuevoId()}`,
     });
   }, 'entrenamiento');
+}
+
+// ---------- Flashcards ----------
+
+/**
+ * Registra la respuesta a una carta: mueve la carta de caja (Leitner) y, si acertaste, da XP.
+ * `materiaId` es la materia del mazo (si el jugador la tiene, la XP también daña a sus jefes).
+ */
+export function responderCarta({ cartaId, acerto, materiaId = null, hoy = hoyISO() }) {
+  accionDeJuego((p) => {
+    p.flashcards.progreso[cartaId] = siguienteEstado(p.flashcards.progreso[cartaId] ?? null, acerto, hoy);
+    if (acerto) {
+      darXP(p, {
+        cantidad: XP_POR_CARTA,
+        materiaId: p.materias.some((m) => m.id === materiaId) ? materiaId : null,
+        motivo: 'Flashcard',
+        ref: `carta:${nuevoId()}`,
+      });
+    }
+  }, 'flashcard');
+}
+
+export function crearMazo({ nombre, materiaId = null }) {
+  const id = nuevoId('mz-');
+  cambiar((p) => { p.flashcards.propios.push({ id, nombre, materiaId, tarjetas: [] }); });
+  return id;
+}
+
+/** Agrega un mazo ya preparado (por ejemplo, uno importado desde JSON). */
+export function agregarMazo(mazo) {
+  cambiar((p) => { p.flashcards.propios.push(mazo); });
+}
+
+export function editarMazo(id, cambios) {
+  cambiar((p) => {
+    const m = p.flashcards.propios.find((x) => x.id === id);
+    if (m) Object.assign(m, cambios);
+  });
+}
+
+/** Borra el mazo y el progreso de sus cartas. La XP ganada se conserva. */
+export function borrarMazo(id) {
+  cambiar((p) => {
+    const mazo = p.flashcards.propios.find((x) => x.id === id);
+    for (const t of mazo?.tarjetas ?? []) delete p.flashcards.progreso[t.id];
+    p.flashcards.propios = p.flashcards.propios.filter((x) => x.id !== id);
+  });
+}
+
+export function agregarCarta(mazoId, { frente, dorso }) {
+  cambiar((p) => {
+    p.flashcards.propios.find((x) => x.id === mazoId)?.tarjetas.push({ id: nuevoId('c-'), frente, dorso });
+  });
+}
+
+export function borrarCarta(mazoId, cartaId) {
+  cambiar((p) => {
+    const mazo = p.flashcards.propios.find((x) => x.id === mazoId);
+    if (mazo) mazo.tarjetas = mazo.tarjetas.filter((t) => t.id !== cartaId);
+    delete p.flashcards.progreso[cartaId];
+  });
 }
 
 // ---------- Quests ----------

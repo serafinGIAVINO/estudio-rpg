@@ -30,6 +30,7 @@ import { renderLogros } from './vistas/logros.js';
 import { renderAjustes } from './vistas/ajustes.js';
 import { renderBienvenida, abrirNuevoJugador } from './vistas/bienvenida.js';
 import { renderEntrenamiento } from './vistas/entrenamiento.js';
+import { renderCartas } from './vistas/cartas.js';
 
 /**
  * Registro de pantallas. Para sumar una nueva:
@@ -41,6 +42,7 @@ const VISTAS = {
   inicio: { titulo: 'Inicio', icono: 'casa', principal: true, render: renderInicio },
   misiones: { titulo: 'Misiones', icono: 'bandera', principal: true, render: renderMisiones },
   entrenar: { titulo: 'Entrenar', icono: 'espada', principal: true, render: renderEntrenamiento },
+  cartas: { titulo: 'Cartas', icono: 'cartas', principal: true, render: renderCartas },
   foco: { titulo: 'Foco', icono: 'reloj', principal: true, render: renderFoco },
   jefes: { titulo: 'Jefes', icono: 'calavera', render: renderJefes },
   logros: { titulo: 'Logros', icono: 'trofeo', render: renderLogros },

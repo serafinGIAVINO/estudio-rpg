@@ -4,6 +4,7 @@
   "lecciones": [
     {
       "id": "cadp-algoritmos",
+      "mazo": "cadp-pascal",
       "titulo": "Algoritmos",
       "quests": ["Algoritmos: qué son y cómo pensarlos"],
       "teoria": [
@@ -45,6 +46,7 @@
     },
     {
       "id": "cadp-tipos",
+      "mazo": "cadp-pascal",
       "titulo": "Tipos de datos, variables y entrada/salida",
       "quests": ["Tipos de datos simples", "Variables y constantes", "Lectura y escritura (read / write)"],
       "teoria": [
@@ -96,6 +98,7 @@
     },
     {
       "id": "cadp-decision",
+      "mazo": "cadp-pascal",
       "titulo": "Decisión: if y case",
       "quests": ["Decisión: if y case"],
       "teoria": [
@@ -140,6 +143,7 @@
     },
     {
       "id": "cadp-iteracion",
+      "mazo": "cadp-pascal",
       "titulo": "Iteración: while, repeat y for",
       "quests": ["Iteración: while y repeat", "Repetición: for"],
       "teoria": [
@@ -182,6 +186,7 @@
     },
     {
       "id": "cadp-modulos",
+      "mazo": "cadp-pascal",
       "titulo": "Modularización: procedimientos, funciones y parámetros",
       "quests": ["Procedimientos", "Funciones", "Parámetros por valor y por referencia"],
       "teoria": [
@@ -238,6 +243,7 @@
     },
     {
       "id": "cadp-registros",
+      "mazo": "cadp-pascal",
       "titulo": "Registros",
       "quests": ["Registros"],
       "teoria": [
@@ -279,6 +285,7 @@
     },
     {
       "id": "cadp-vectores",
+      "mazo": "cadp-pascal",
       "titulo": "Vectores: carga, recorrido, búsqueda y ordenación",
       "quests": ["Vectores: carga y recorrido", "Vectores: búsqueda", "Vectores: ordenación"],
       "teoria": [
@@ -356,6 +363,7 @@
     },
     {
       "id": "cadp-corte",
+      "mazo": "cadp-pascal",
       "titulo": "Corte de control",
       "quests": ["Corte de control"],
       "teoria": [
@@ -395,6 +403,7 @@
     },
     {
       "id": "cadp-punteros",
+      "mazo": "cadp-pascal",
       "titulo": "Punteros",
       "quests": ["Punteros"],
       "teoria": [
@@ -434,6 +443,7 @@
     },
     {
       "id": "cadp-listas",
+      "mazo": "cadp-pascal",
       "titulo": "Listas: crear, recorrer, insertar ordenado y eliminar",
       "quests": ["Listas: crear y recorrer", "Listas: insertar ordenado", "Listas: eliminar"],
       "teoria": [
@@ -538,6 +548,7 @@
     },
     {
       "id": "cadp-repaso",
+      "mazo": "cadp-pascal",
       "titulo": "Repaso de CADP",
       "quests": ["Repaso y ejercicios integradores"],
       "teoria": [

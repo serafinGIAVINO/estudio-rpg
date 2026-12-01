@@ -4,6 +4,7 @@
   "lecciones": [
     {
       "id": "mate-logica",
+      "mazo": "mate1-basico",
       "titulo": "Lógica proposicional",
       "quests": ["Lógica proposicional"],
       "teoria": [
@@ -61,6 +62,7 @@
     },
     {
       "id": "mate-cuantificadores",
+      "mazo": "mate1-basico",
       "titulo": "Cuantificadores",
       "quests": ["Cuantificadores"],
       "teoria": [
@@ -101,6 +103,7 @@
     },
     {
       "id": "mate-conjuntos",
+      "mazo": "mate1-basico",
       "titulo": "Conjuntos",
       "quests": ["Conjuntos"],
       "teoria": [
@@ -144,6 +147,7 @@
     },
     {
       "id": "mate-relaciones",
+      "mazo": "mate1-basico",
       "titulo": "Relaciones",
       "quests": ["Relaciones"],
       "teoria": [
@@ -181,6 +185,7 @@
     },
     {
       "id": "mate-lineal-cuadratica",
+      "mazo": "mate1-basico",
       "titulo": "Funciones: lineal y cuadrática",
       "quests": ["Función lineal", "Función cuadrática"],
       "teoria": [
@@ -231,6 +236,7 @@
     },
     {
       "id": "mate-exp-log",
+      "mazo": "mate1-basico",
       "titulo": "Funciones: exponencial y logarítmica",
       "quests": ["Función exponencial", "Función logarítmica"],
       "teoria": [
@@ -278,6 +284,7 @@
     },
     {
       "id": "mate-repaso",
+      "mazo": "mate1-basico",
       "titulo": "Repaso de Matemática 1",
       "quests": ["Repaso y ejercicios"],
       "teoria": [

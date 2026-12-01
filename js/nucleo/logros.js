@@ -30,6 +30,8 @@ export function calcularEstadisticas(perfil) {
     apuntes: perfil.quests.filter((q) => q.apunte?.trim()).length,
     ejerciciosAcertados: perfil.entrenamiento?.aciertos ?? 0,
     mejorCombo: perfil.entrenamiento?.mejorCombo ?? 0,
+    cartasAcertadas: sumar(Object.values(perfil.flashcards?.progreso ?? {}), (e) => e.aciertos ?? 0),
+    cartasDominadas: Object.values(perfil.flashcards?.progreso ?? {}).filter((e) => e.caja === 5).length,
   };
 }
 
@@ -59,6 +61,10 @@ export const LOGROS = [
   { id: 'primer-ejercicio', titulo: 'Primer golpe', descripcion: 'Resolvé bien tu primer ejercicio del entrenamiento.', icono: 'espada', ...meta('ejerciciosAcertados', 1) },
   { id: 'ejercicios-50', titulo: 'Gimnasio mental', descripcion: 'Acertá 50 ejercicios.', icono: 'espada', ...meta('ejerciciosAcertados', 50) },
   { id: 'combo-10', titulo: 'Combo x10', descripcion: 'Acertá 10 ejercicios seguidos sin errar.', icono: 'llama', ...meta('mejorCombo', 10) },
+  // v2: flashcards
+  { id: 'primera-carta', titulo: 'Primer combate', descripcion: 'Acertá tu primera flashcard.', icono: 'cartas', ...meta('cartasAcertadas', 1) },
+  { id: 'cartas-100', titulo: 'Memoria de acero', descripcion: 'Acertá 100 flashcards.', icono: 'cartas', ...meta('cartasAcertadas', 100) },
+  { id: 'carta-dominada', titulo: 'Dominada', descripcion: 'Llevá una carta hasta la caja 5.', icono: 'estrella', ...meta('cartasDominadas', 1) },
 ];
 
 export function logroCumplido(logro, estadisticas) {

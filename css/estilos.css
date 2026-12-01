@@ -292,7 +292,7 @@ code {
 }
 .boton:hover { border-color: var(--cian); color: var(--texto); }
 .boton:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sombra); }
-.boton:disabled { opacity: .55; cursor: progress; }
+.boton:disabled { opacity: .45; filter: grayscale(.7); cursor: not-allowed; box-shadow: none; transform: none; }
 .boton .icono { width: 16px; height: 16px; }
 
 .boton--principal {
@@ -1041,6 +1041,69 @@ input[type="color"] {
 .ejemplo .plegable { border-top: 1px dashed var(--borde); padding-top: 8px; }
 .ejemplo .plegable summary { color: var(--cian); }
 
+/* Cartas (flashcards) */
+kbd {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  font-family: var(--fuente);
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  opacity: .7;
+}
+@media (hover: none) { kbd { display: none; } } /* en el celu no hay teclado físico */
+
+.panel--hoy { --acento: var(--violeta); display: grid; gap: 10px; justify-items: start; }
+.hoy__numero { font-size: 1.05rem; }
+.hoy__numero .numero-pixel { font-size: 22px; color: var(--violeta); margin-right: 6px; text-shadow: 0 0 12px rgb(143 91 255 / .6); }
+
+.lista-mazos { display: grid; gap: 16px; }
+.mazo { display: grid; gap: 10px; }
+.mazo__materia { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-materia); }
+.mazo__nombre { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.mazo__cajas { display: flex; height: 12px; gap: 2px; background: #05060d; border: 2px solid var(--sombra); box-shadow: 0 0 0 1px var(--borde); }
+.mazo__caja { min-width: 0; }
+.mazo__caja--0 { background: #2a3160; }
+.mazo__caja--1 { background: #6b2a4a; }
+.mazo__caja--2 { background: #8a4a2a; }
+.mazo__caja--3 { background: #8a7a2a; }
+.mazo__caja--4 { background: #2a8a5a; }
+.mazo__caja--5 { background: var(--verde); box-shadow: 0 0 8px rgb(77 255 154 / .6); }
+.mazo__numeros { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .9rem; color: var(--texto-suave); }
+.mazo__numeros strong { color: var(--texto); }
+
+.combate__enemigo { display: flex; gap: 14px; align-items: center; }
+.combate__guardian { width: 56px; flex: none; }
+.combate__guardian svg { width: 100%; height: auto; animation: flotar-jefe 1.2s steps(2) infinite; }
+.combate__guardian--vencido { width: 96px; transform: rotate(-12deg); }
+.combate__guardian--vencido svg { animation: none; }
+.combate__vida { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.combate__titulo { font-weight: 700; overflow-wrap: anywhere; }
+
+.carta {
+  --acento: var(--color-materia, var(--violeta));
+  min-height: 200px;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  padding: 24px 20px;
+  text-align: center;
+}
+.carta .md { max-width: none; font-size: 1.15rem; }
+.carta__cara { font-size: 1.2rem; }
+.carta__dorso { padding-top: 14px; border-top: 2px dashed var(--borde-fuerte); color: #fff; animation: aparecer-grande .3s ease-out both; }
+.carta__aviso { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--amarillo); }
+.combate__respuestas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.combate__respuestas .boton { font-size: 11px; padding: 10px 8px; }
+.combate__fin { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 28px 20px; }
+.combate__fin-titulo { font-family: var(--fuente-pixel); font-size: 16px; line-height: 1.5; color: var(--amarillo); }
+
+.lista-cartas .fila { align-items: flex-start; }
+.lista-cartas .fila__nombre { font-weight: 400; }
+.panel-interno { padding: 12px; background: rgb(0 0 0 / .2); border: 2px dashed var(--borde); }
+
 /* ---------- 6. Animaciones ---------- */
 @keyframes flotar-xp {
   0%   { opacity: 0; transform: translate(-50%, 12px) scale(.7); }
@@ -1108,7 +1171,8 @@ input[type="color"] {
   .nav__item:hover { border-color: var(--borde); }
   .nav__item--secundario { display: flex; }
   .nav__mas { display: none; }
-  .lista-tipos { grid-template-columns: repeat(2, 1fr); }
+  .lista-tipos, .lista-mazos { grid-template-columns: repeat(2, 1fr); }
+  .combate, .entrenamiento { max-width: 760px; }
   .nav__item[aria-current="page"] { background: rgb(62 240 255 / .08); border-color: var(--cian); box-shadow: 0 0 14px rgb(62 240 255 / .2); }
   .sin-perfil .app { grid-template-columns: 1fr; }
   .vista { width: 100%; padding-bottom: 48px; }

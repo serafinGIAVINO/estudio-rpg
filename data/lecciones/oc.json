@@ -4,6 +4,7 @@
   "lecciones": [
     {
       "id": "oc-numeracion",
+      "mazo": "oc-basico",
       "titulo": "Sistemas de numeración y conversiones",
       "quests": ["Sistemas de numeración", "Conversiones: binario, octal y hexadecimal"],
       "teoria": [
@@ -75,6 +76,7 @@
     },
     {
       "id": "oc-bss-bcs",
+      "mazo": "oc-basico",
       "titulo": "Enteros: BSS y BCS",
       "quests": ["Enteros: BSS y BCS"],
       "teoria": [
@@ -127,6 +129,7 @@
     },
     {
       "id": "oc-complementos",
+      "mazo": "oc-basico",
       "titulo": "Enteros: complemento a 1 y complemento a 2",
       "quests": ["Enteros: Ca1 y Ca2"],
       "teoria": [
@@ -181,6 +184,7 @@
     },
     {
       "id": "oc-exceso",
+      "mazo": "oc-basico",
       "titulo": "Enteros: exceso",
       "quests": ["Enteros: exceso"],
       "teoria": [
@@ -214,6 +218,7 @@
     },
     {
       "id": "oc-aritmetica",
+      "mazo": "oc-basico",
       "titulo": "Aritmética binaria y flags",
       "quests": ["Aritmética binaria", "Flags: Z, N, C y V"],
       "teoria": [
@@ -278,6 +283,7 @@
     },
     {
       "id": "oc-flotante",
+      "mazo": "oc-basico",
       "titulo": "Punto flotante",
       "quests": ["Punto flotante"],
       "teoria": [
@@ -328,6 +334,7 @@
     },
     {
       "id": "oc-boole",
+      "mazo": "oc-basico",
       "titulo": "Álgebra de Boole y compuertas",
       "quests": ["Álgebra de Boole", "Compuertas lógicas"],
       "teoria": [
@@ -373,6 +380,7 @@
     },
     {
       "id": "oc-combinacionales",
+      "mazo": "oc-basico",
       "titulo": "Circuitos combinacionales",
       "quests": ["Circuitos combinacionales"],
       "teoria": [
@@ -410,6 +418,7 @@
     },
     {
       "id": "oc-repaso",
+      "mazo": "oc-basico",
       "titulo": "Repaso de Organización",
       "quests": ["Repaso y ejercicios"],
       "teoria": [
