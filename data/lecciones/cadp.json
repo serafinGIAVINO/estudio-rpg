@@ -1,0 +1,562 @@
+{
+  "formato": "estudio-rpg/lecciones@1",
+  "materia": "cadp",
+  "lecciones": [
+    {
+      "id": "cadp-algoritmos",
+      "titulo": "Algoritmos",
+      "quests": ["Algoritmos: qué son y cómo pensarlos"],
+      "teoria": [
+        "Un **algoritmo** es una secuencia **finita** y **ordenada** de pasos **no ambiguos** que resuelve un problema. Un **programa** es un algoritmo escrito en un lenguaje que la computadora puede ejecutar (en CADP, **Pascal**).",
+        "",
+        "# Cómo pensar un problema",
+        "1. **Entender** qué datos entran y qué resultado tiene que salir.",
+        "2. **Dividir** el problema en partes más chicas.",
+        "3. Elegir las **estructuras de control**: secuencia (un paso después de otro), decisión (if, case) e iteración (while, repeat, for).",
+        "4. **Probar a mano** con datos chicos (una traza) antes de dar el programa por bueno.",
+        "",
+        "Con **secuencia, decisión e iteración** alcanza para escribir cualquier algoritmo (teorema de la programación estructurada)."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Del problema al algoritmo",
+          "enunciado": ["Escribí un algoritmo que lea números hasta que llegue el 0 e informe cuántos fueron positivos."],
+          "resolucion": [
+            "- Entrada: números. Fin: el 0 (no se cuenta). Salida: una cantidad.",
+            "- Como no se sabe cuántos números vienen, va un **while**. Para contar, una variable **contador**.",
+            "",
+            "```",
+            "cant := 0;",
+            "read(n);",
+            "while n <> 0 do begin",
+            "  if n > 0 then",
+            "    cant := cant + 1;",
+            "  read(n);",
+            "end;",
+            "writeln(cant);",
+            "```",
+            "Fijate que se lee **antes** del while y **al final** de cada vuelta."
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "¿Qué imprime? (fácil)", "tipo": "cadp-control", "nivel": 1 }
+      ]
+    },
+    {
+      "id": "cadp-tipos",
+      "titulo": "Tipos de datos, variables y entrada/salida",
+      "quests": ["Tipos de datos simples", "Variables y constantes", "Lectura y escritura (read / write)"],
+      "teoria": [
+        "# Estructura de un programa",
+        "```",
+        "program Ejemplo;",
+        "const",
+        "  IVA = 0.21;",
+        "var",
+        "  precio: real;",
+        "  cantidad: integer;",
+        "begin",
+        "  read(precio, cantidad);",
+        "  writeln('Total: ', precio * cantidad * (1 + IVA):0:2);",
+        "end.",
+        "```",
+        "",
+        "# Tipos simples",
+        "| Tipo | Valores | Operaciones típicas |",
+        "|---|---|---|",
+        "| integer | enteros | + − * div mod |",
+        "| real | con decimales | + − * / |",
+        "| char | un carácter: 'a' | comparar, ord, chr |",
+        "| boolean | true / false | and, or, not |",
+        "",
+        "- **div** es la división entera (7 div 2 = 3) y **mod** el resto (7 mod 2 = 1).",
+        "- **/** siempre da un real, aunque los dos operandos sean enteros.",
+        "",
+        "# Variables y constantes",
+        "- Una **variable** tiene nombre, tipo y un valor que puede cambiar con la asignación **:=**.",
+        "- Una **constante** tiene un valor fijo que no se puede modificar. Se usa para no repetir números mágicos.",
+        "- Una variable sin asignar tiene **basura**: siempre inicializá contadores y acumuladores.",
+        "",
+        "# Leer y escribir",
+        "- **read(x)** lee un valor y lo guarda en x; **readln** además pasa a la línea siguiente.",
+        "- **write(...)** escribe sin bajar de línea; **writeln(...)** escribe y baja.",
+        "- Para reales: **x:0:2** muestra x con 2 decimales."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "div y mod",
+          "enunciado": ["Dado n = 347, ¿cómo obtenés su última cifra y el número sin ella?"],
+          "resolucion": ["Última cifra: **n mod 10 = 7**. Sin la última: **n div 10 = 34**. Repitiendo esto en un while se recorren todas las cifras."]
+        }
+      ],
+      "practicar": [
+        { "texto": "¿Qué imprime? (fácil)", "tipo": "cadp-control", "nivel": 1 }
+      ]
+    },
+    {
+      "id": "cadp-decision",
+      "titulo": "Decisión: if y case",
+      "quests": ["Decisión: if y case"],
+      "teoria": [
+        "# if",
+        "```",
+        "if (nota >= 4) and (asistencia >= 75) then",
+        "  writeln('Aprobado')",
+        "else begin",
+        "  writeln('Desaprobado');",
+        "  recursantes := recursantes + 1;",
+        "end;",
+        "```",
+        "- Las **condiciones compuestas** llevan paréntesis en cada parte: (a > 0) and (b > 0).",
+        "- Si una rama tiene más de una instrucción, va entre **begin** y **end**.",
+        "- **No va punto y coma antes de else**: el ; terminaría el if.",
+        "- En un if / else if / else se ejecuta **una sola** rama: la primera cuya condición es verdadera.",
+        "",
+        "# case",
+        "Elige según el valor de una expresión **ordinal** (integer, char, boolean; **no** real ni string):",
+        "```",
+        "case nota of",
+        "  1..3: writeln('Desaprobado');",
+        "  4..6: writeln('Aprobado');",
+        "  7, 8, 9, 10: writeln('Promocionado');",
+        "else",
+        "  writeln('Nota inválida');",
+        "end;",
+        "```",
+        "Se pueden poner valores sueltos, listas separadas por comas y rangos con **..**."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "El punto y coma traicionero",
+          "enunciado": ["¿Qué tiene de malo esto?", "", "```", "if x > 0 then", "  writeln('positivo');", "else", "  writeln('no positivo');", "```"],
+          "resolucion": ["El **;** después del primer writeln cierra el if, y el else queda suelto: **error de compilación**. Hay que sacar ese punto y coma."]
+        }
+      ],
+      "practicar": [
+        { "texto": "Decisión (fácil)", "tipo": "cadp-control", "nivel": 1, "variante": "decision" },
+        { "texto": "Decisión con case", "tipo": "cadp-control", "nivel": 2, "variante": "decision" }
+      ]
+    },
+    {
+      "id": "cadp-iteracion",
+      "titulo": "Iteración: while, repeat y for",
+      "quests": ["Iteración: while y repeat", "Repetición: for"],
+      "teoria": [
+        "| Estructura | Pregunta | Se ejecuta | Usala cuando… |",
+        "|---|---|---|---|",
+        "| while cond do | antes | 0 o más veces | no sabés cuántas vueltas (ej.: leer hasta un 0) |",
+        "| repeat … until cond | después | 1 o más veces | tiene que pasar al menos una vez |",
+        "| for i := a to b do | — | b − a + 1 veces | sabés cuántas vueltas son |",
+        "",
+        "- El **while** repite **mientras** la condición sea verdadera. El **repeat** repite **hasta que** la condición sea verdadera (es al revés).",
+        "- En el **for** la variable de control avanza sola: **no la modifiques adentro**. Con **downto** va de mayor a menor. Si a > b (con to), no entra nunca.",
+        "- Sin begin/end, el for y el while repiten **solo la instrucción siguiente**.",
+        "",
+        "# Patrones",
+        "- **Contador:** cant := cant + 1 (empieza en 0).",
+        "- **Acumulador:** suma := suma + x (empieza en 0).",
+        "- **Máximo:** max := −1 (o el primer valor) y luego if x > max then max := x."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Traza de un while",
+          "enunciado": ["¿Qué imprime?", "", "```", "i := 1;", "while i < 10 do", "  i := i * 3;", "writeln(i);", "```"],
+          "resolucion": [
+            "| i | ¿i < 10? |",
+            "|---|---|",
+            "| 1 | V |",
+            "| 3 | V |",
+            "| 9 | V |",
+            "| 27 | F |",
+            "",
+            "Imprime **27**: el while sale recién cuando i ya superó el límite."
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "Iteración (fácil)", "tipo": "cadp-control", "nivel": 1, "variante": "iteracion" },
+        { "texto": "Iteración (medio)", "tipo": "cadp-control", "nivel": 2, "variante": "iteracion" },
+        { "texto": "For anidados", "tipo": "cadp-control", "nivel": 3, "variante": "iteracion" }
+      ]
+    },
+    {
+      "id": "cadp-modulos",
+      "titulo": "Modularización: procedimientos, funciones y parámetros",
+      "quests": ["Procedimientos", "Funciones", "Parámetros por valor y por referencia"],
+      "teoria": [
+        "**Modularizar** es dividir el programa en módulos que resuelven partes del problema: se entiende mejor, se reutiliza y se corrige más fácil.",
+        "",
+        "- Un **procedimiento** hace una tarea. Se llama como una instrucción: **imprimir(v);**",
+        "- Una **función** calcula y **devuelve un valor** de tipo simple; se usa dentro de una expresión: **x := doble(5) + 1;**. El valor se devuelve **asignándolo al nombre** de la función.",
+        "",
+        "```",
+        "function doble(n: integer): integer;",
+        "begin",
+        "  doble := n * 2;",
+        "end;",
+        "```",
+        "",
+        "# Parámetros",
+        "| Tipo | Se declara | Qué recibe | ¿Cambia la variable original? |",
+        "|---|---|---|---|",
+        "| Por valor | (x: integer) | una **copia** | No |",
+        "| Por referencia | (var x: integer) | **la variable misma** | Sí |",
+        "",
+        "- Por valor = parámetro de **entrada**. Por referencia = de **entrada/salida** (para devolver resultados).",
+        "- A un parámetro por referencia hay que pasarle **una variable**, no una expresión ni un número suelto.",
+        "",
+        "# Alcance",
+        "Las variables declaradas dentro de un módulo son **locales**: solo existen mientras se ejecuta. Si se llaman igual que una global, **la tapan**. En CADP se evita usar variables globales dentro de los módulos: todo entra y sale por parámetros."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Intercambiar dos variables",
+          "enunciado": ["Escribí un procedimiento que intercambie los valores de dos variables enteras."],
+          "resolucion": [
+            "Como tiene que **cambiar** las variables originales, los dos parámetros van **por referencia**:",
+            "",
+            "```",
+            "procedure intercambiar(var a, b: integer);",
+            "var",
+            "  aux: integer;",
+            "begin",
+            "  aux := a;",
+            "  a := b;",
+            "  b := aux;",
+            "end;",
+            "```",
+            "Si fueran por valor, se intercambiarían las copias y al volver nada habría cambiado."
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "Parámetros (fácil)", "tipo": "cadp-modulos", "nivel": 1 },
+        { "texto": "Funciones y alcance", "tipo": "cadp-modulos", "nivel": 2 },
+        { "texto": "Efectos laterales y alias", "tipo": "cadp-modulos", "nivel": 3 }
+      ]
+    },
+    {
+      "id": "cadp-registros",
+      "titulo": "Registros",
+      "quests": ["Registros"],
+      "teoria": [
+        "Un **registro** agrupa datos de **distinto tipo** que describen una misma cosa. Cada dato es un **campo**.",
+        "",
+        "```",
+        "type",
+        "  alumno = record",
+        "    nombre: string;",
+        "    legajo: integer;",
+        "    promedio: real;",
+        "  end;",
+        "var",
+        "  a, b: alumno;",
+        "```",
+        "",
+        "- Se accede a un campo con punto: **a.legajo := 1234;**",
+        "- Se puede **asignar un registro entero** a otro del mismo tipo: **b := a;**",
+        "- **No** se puede leer, escribir ni comparar un registro entero: se hace **campo por campo**.",
+        "- Lo usual es leerlo con un procedimiento con el registro **por referencia**:",
+        "",
+        "```",
+        "procedure leerAlumno(var a: alumno);",
+        "begin",
+        "  readln(a.nombre);",
+        "  readln(a.legajo);",
+        "  readln(a.promedio);",
+        "end;",
+        "```"
+      ],
+      "ejemplos": [
+        {
+          "titulo": "¿Qué está mal?",
+          "enunciado": ["Con a y b de tipo alumno: **if a = b then writeln(a);**"],
+          "resolucion": ["Dos errores: **no se pueden comparar** registros enteros ni **escribirlos** con writeln. Hay que comparar y escribir campo por campo, por ejemplo **if a.legajo = b.legajo then writeln(a.nombre);**"]
+        }
+      ],
+      "practicar": []
+    },
+    {
+      "id": "cadp-vectores",
+      "titulo": "Vectores: carga, recorrido, búsqueda y ordenación",
+      "quests": ["Vectores: carga y recorrido", "Vectores: búsqueda", "Vectores: ordenación"],
+      "teoria": [
+        "Un **vector** es una colección de elementos **del mismo tipo**, a los que se accede por **posición** (índice).",
+        "",
+        "```",
+        "const",
+        "  DIMF = 100;              { dimensión física: el tamaño reservado }",
+        "type",
+        "  vector = array[1..DIMF] of integer;",
+        "var",
+        "  v: vector;",
+        "  dimL: integer;           { dimensión lógica: cuántos se usan de verdad }",
+        "```",
+        "",
+        "- **Dimensión física:** el tamaño declarado (fijo). **Dimensión lógica:** cuántos elementos cargaste. Nunca recorras más allá de la lógica.",
+        "- **Carga:** con un for si sabés cuántos son; con un while (y la condición dimL < DIMF) si se cargan hasta una condición.",
+        "",
+        "# Búsqueda secuencial",
+        "```",
+        "function buscar(v: vector; dimL, valor: integer): boolean;",
+        "var",
+        "  i: integer;",
+        "begin",
+        "  i := 1;",
+        "  while (i <= dimL) and (v[i] <> valor) do",
+        "    i := i + 1;",
+        "  buscar := (i <= dimL);",
+        "end;",
+        "```",
+        "El orden de la condición importa: primero se pregunta si i está en rango y **después** se mira v[i]. Pascal (Free Pascal) corta la evaluación apenas la primera parte del and es falsa.",
+        "",
+        "- Si el vector está **ordenado**, se puede cortar antes (cuando v[i] > valor) o usar **búsqueda dicotómica** (mirar el medio y descartar la mitad).",
+        "",
+        "# Ordenación por selección",
+        "```",
+        "procedure ordenar(var v: vector; dimL: integer);",
+        "var",
+        "  i, j, pos, aux: integer;",
+        "begin",
+        "  for i := 1 to dimL - 1 do begin",
+        "    pos := i;",
+        "    for j := i + 1 to dimL do",
+        "      if v[j] < v[pos] then",
+        "        pos := j;",
+        "    aux := v[pos];",
+        "    v[pos] := v[i];",
+        "    v[i] := aux;",
+        "  end;",
+        "end;",
+        "```",
+        "En cada vuelta busca el **mínimo** de lo que falta ordenar y lo pone en la posición i."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Insertar en una posición",
+          "enunciado": ["¿Cómo insertás un valor en la posición pos de un vector con dimL elementos?"],
+          "resolucion": [
+            "Hay que **correr** los elementos un lugar a la derecha, **empezando por el final** (si no, se pisan):",
+            "",
+            "```",
+            "if (dimL < DIMF) and (pos >= 1) and (pos <= dimL + 1) then begin",
+            "  for i := dimL downto pos do",
+            "    v[i + 1] := v[i];",
+            "  v[pos] := valor;",
+            "  dimL := dimL + 1;",
+            "end;",
+            "```"
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "¿Qué imprime? con vectores", "tipo": "cadp-control", "nivel": 3, "variante": "vectores" }
+      ]
+    },
+    {
+      "id": "cadp-corte",
+      "titulo": "Corte de control",
+      "quests": ["Corte de control"],
+      "teoria": [
+        "Se usa cuando los datos llegan **ordenados (agrupados) por un campo** y hay que informar algo **por cada grupo** (por ejemplo, el total de ventas de cada sucursal).",
+        "",
+        "La idea: un while **externo** recorre todos los datos y uno **interno** procesa un grupo mientras el campo no cambie.",
+        "",
+        "```",
+        "leerVenta(v);",
+        "while v.sucursal <> 0 do begin       { 0 = fin de datos }",
+        "  actual := v.sucursal;",
+        "  total := 0;",
+        "  while (v.sucursal = actual) do begin",
+        "    total := total + v.monto;",
+        "    leerVenta(v);",
+        "  end;",
+        "  writeln('Sucursal ', actual, ': ', total:0:2);",
+        "end;",
+        "```",
+        "",
+        "- Lo que se informa **por grupo** se inicializa adentro del while externo y se informa al salir del interno.",
+        "- Lo que se informa **en total** se inicializa antes de todo y se informa al final.",
+        "- Si los datos **no** están ordenados por ese campo, el corte de control **no sirve**."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Agregar un total general",
+          "enunciado": ["Modificá el ejemplo para informar también el total de todas las sucursales."],
+          "resolucion": [
+            "- Antes del while externo: **totalGeneral := 0;**",
+            "- Después del while interno (dentro del externo): **totalGeneral := totalGeneral + total;**",
+            "- Al final de todo: **writeln(totalGeneral:0:2);**"
+          ]
+        }
+      ],
+      "practicar": []
+    },
+    {
+      "id": "cadp-punteros",
+      "titulo": "Punteros",
+      "quests": ["Punteros"],
+      "teoria": [
+        "Hasta ahora las variables eran **estáticas**: su memoria se reserva al empezar el programa. Un **puntero** guarda una **dirección de memoria** y permite pedir memoria **dinámica** mientras el programa corre.",
+        "",
+        "```",
+        "type",
+        "  pEntero = ^integer;",
+        "var",
+        "  p, q: pEntero;",
+        "begin",
+        "  new(p);        { reserva memoria y p apunta ahí }",
+        "  p^ := 10;      { p^ es el dato apuntado }",
+        "  q := p;        { q apunta al MISMO lugar }",
+        "  q^ := 20;",
+        "  writeln(p^);   { imprime 20 }",
+        "  dispose(p);    { libera la memoria }",
+        "end.",
+        "```",
+        "",
+        "- **p** es la dirección; **p^** es el contenido.",
+        "- **nil** significa que el puntero no apunta a nada. Acceder a p^ cuando p = nil es un error.",
+        "- Después de **dispose(p)**, ni p ni los punteros que apuntaban al mismo lugar se pueden usar.",
+        "- **p := q** copia la dirección (los dos apuntan al mismo dato); **p^ := q^** copia el contenido."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "p := q contra p^ := q^",
+          "enunciado": ["Con new(p); new(q); p^ := 1; q^ := 2; ¿qué cambia entre hacer **p := q** y **p^ := q^**?"],
+          "resolucion": [
+            "- **p^ := q^**: siguen siendo dos lugares distintos, los dos con un 2.",
+            "- **p := q**: p pasa a apuntar al lugar de q, y **el lugar donde estaba el 1 queda perdido** (nadie lo apunta y no se puede liberar)."
+          ]
+        }
+      ],
+      "practicar": []
+    },
+    {
+      "id": "cadp-listas",
+      "titulo": "Listas: crear, recorrer, insertar ordenado y eliminar",
+      "quests": ["Listas: crear y recorrer", "Listas: insertar ordenado", "Listas: eliminar"],
+      "teoria": [
+        "Una **lista** es una secuencia de **nodos** enlazados con punteros. Cada nodo guarda un dato y la dirección del siguiente. Crece y se achica según haga falta.",
+        "",
+        "```",
+        "type",
+        "  lista = ^nodo;",
+        "  nodo = record",
+        "    dato: integer;",
+        "    sig: lista;",
+        "  end;",
+        "```",
+        "",
+        "Una lista vacía es **L := nil**. Los módulos que modifican la lista reciben **L por referencia**.",
+        "",
+        "# Agregar adelante",
+        "```",
+        "procedure agregarAdelante(var L: lista; valor: integer);",
+        "var",
+        "  nuevo: lista;",
+        "begin",
+        "  new(nuevo);",
+        "  nuevo^.dato := valor;",
+        "  nuevo^.sig := L;",
+        "  L := nuevo;",
+        "end;",
+        "```",
+        "",
+        "# Recorrer",
+        "```",
+        "procedure imprimir(L: lista);      { por valor: movemos una copia del puntero }",
+        "begin",
+        "  while L <> nil do begin",
+        "    write(L^.dato, ' ');",
+        "    L := L^.sig;",
+        "  end;",
+        "end;",
+        "```",
+        "",
+        "# Insertar ordenado",
+        "Se buscan el **anterior** y el **actual** del lugar donde va el nuevo:",
+        "```",
+        "procedure insertarOrdenado(var L: lista; valor: integer);",
+        "var",
+        "  nuevo, anterior, actual: lista;",
+        "begin",
+        "  new(nuevo);",
+        "  nuevo^.dato := valor;",
+        "  anterior := nil;",
+        "  actual := L;",
+        "  while (actual <> nil) and (actual^.dato < valor) do begin",
+        "    anterior := actual;",
+        "    actual := actual^.sig;",
+        "  end;",
+        "  if anterior = nil then",
+        "    L := nuevo                { va primero }",
+        "  else",
+        "    anterior^.sig := nuevo;",
+        "  nuevo^.sig := actual;",
+        "end;",
+        "```",
+        "",
+        "# Eliminar",
+        "```",
+        "procedure eliminar(var L: lista; valor: integer);",
+        "var",
+        "  anterior, actual: lista;",
+        "begin",
+        "  anterior := nil;",
+        "  actual := L;",
+        "  while (actual <> nil) and (actual^.dato <> valor) do begin",
+        "    anterior := actual;",
+        "    actual := actual^.sig;",
+        "  end;",
+        "  if actual <> nil then begin  { lo encontró }",
+        "    if anterior = nil then",
+        "      L := actual^.sig         { era el primero }",
+        "    else",
+        "      anterior^.sig := actual^.sig;",
+        "    dispose(actual);",
+        "  end;",
+        "end;",
+        "```",
+        "",
+        "Casos a probar siempre: lista **vacía**, el elemento va/está **primero**, en el **medio** y al **final**."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "¿Qué queda en la lista?",
+          "enunciado": ["Partiendo de L := nil: agregarAdelante 3, agregarAdelante 7, insertarOrdenado 5. ¿Qué imprime imprimir(L)?"],
+          "resolucion": [
+            "- agregarAdelante 3 → 3",
+            "- agregarAdelante 7 → 7 3",
+            "- insertarOrdenado 5: el while avanza mientras actual^.dato < 5. El primero es 7, que **no** es < 5: corta enseguida con anterior = nil → el 5 va **primero**.",
+            "",
+            "Imprime **5 7 3**. (insertarOrdenado solo deja la lista ordenada si ya estaba ordenada.)"
+          ]
+        }
+      ],
+      "practicar": []
+    },
+    {
+      "id": "cadp-repaso",
+      "titulo": "Repaso de CADP",
+      "quests": ["Repaso y ejercicios integradores"],
+      "teoria": [
+        "Checklist para el parcial:",
+        "",
+        "- Elegir bien la estructura: while / repeat / for.",
+        "- Modularizar: cada módulo con sus parámetros (valor o referencia) y sin variables globales.",
+        "- Registros: leer y procesar campo por campo.",
+        "- Vectores: dimensión física y lógica, buscar, insertar, eliminar, ordenar.",
+        "- Corte de control con datos ordenados.",
+        "- Listas: agregar adelante/atrás, insertar ordenado, eliminar, recorrer.",
+        "",
+        "Estrategia: hacé la **traza a mano** de tus programas con datos chicos, incluyendo los casos borde (vacío, primero, último)."
+      ],
+      "ejemplos": [],
+      "practicar": [
+        { "texto": "¿Qué imprime? Control (difícil)", "tipo": "cadp-control", "nivel": 3 },
+        { "texto": "¿Qué imprime? Módulos (difícil)", "tipo": "cadp-modulos", "nivel": 3 }
+      ]
+    }
+  ]
+}

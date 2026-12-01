@@ -492,6 +492,7 @@ input[type="color"] {
   --acento: var(--magenta);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
+  overflow-x: hidden; /* las esquinas de neón (inset −4px) no deben generar scroll horizontal */
   padding: 20px;
 }
 .dialogo__titulo {
@@ -1023,6 +1024,22 @@ input[type="color"] {
 .resultado--bien .resultado__titulo { color: var(--verde); text-shadow: 0 0 12px rgb(77 255 154 / .5); animation: aparecer-grande .4s cubic-bezier(.2, 1.4, .4, 1) both; }
 .resultado--mal { --acento: var(--rojo); }
 .resultado--mal .resultado__titulo { color: #ff9aac; }
+
+/* Lecciones (dentro del diálogo de cada quest) */
+.leccion { display: grid; gap: 12px; padding-top: 4px; min-width: 0; }
+.leccion__teoria h3:first-child { font-family: var(--fuente-pixel); font-size: 13px; line-height: 1.5; color: var(--amarillo); margin-bottom: 4px; }
+.leccion__subtitulo {
+  margin-top: 8px;
+  font-size: .85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--magenta);
+}
+.ejemplo { display: grid; gap: 8px; padding: 12px; background: rgb(0 0 0 / .22); border: 2px solid var(--borde); border-left: 4px solid var(--amarillo); }
+.ejemplo__titulo { font-weight: 700; }
+.ejemplo .plegable { border-top: 1px dashed var(--borde); padding-top: 8px; }
+.ejemplo .plegable summary { color: var(--cian); }
 
 /* ---------- 6. Animaciones ---------- */
 @keyframes flotar-xp {

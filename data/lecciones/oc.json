@@ -1,0 +1,435 @@
+{
+  "formato": "estudio-rpg/lecciones@1",
+  "materia": "oc",
+  "lecciones": [
+    {
+      "id": "oc-numeracion",
+      "titulo": "Sistemas de numeración y conversiones",
+      "quests": ["Sistemas de numeración", "Conversiones: binario, octal y hexadecimal"],
+      "teoria": [
+        "# Sistemas posicionales",
+        "En un sistema posicional de **base b**, cada dígito vale según su posición: el de la derecha multiplica a b⁰, el siguiente a b¹, y así. Los dígitos van de 0 a b − 1.",
+        "",
+        "```",
+        "345₁₀ = 3·10² + 4·10¹ + 5·10⁰",
+        "1011₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 11₁₀",
+        "```",
+        "",
+        "En la materia usamos **binario (2)**, **octal (8)**, **decimal (10)** y **hexadecimal (16)**. En hexa, después del 9 vienen A=10, B=11, C=12, D=13, E=14 y F=15.",
+        "",
+        "# Cómo convertir",
+        "- **Base b → decimal:** suma de potencias (como arriba).",
+        "- **Decimal → base b:** divisiones sucesivas por b. Los restos, leídos **de abajo hacia arriba**, son los dígitos.",
+        "- **Binario ↔ octal:** cada dígito octal son **3 bits** (porque 8 = 2³). Se agrupa desde la derecha.",
+        "- **Binario ↔ hexa:** cada dígito hexa son **4 bits** (porque 16 = 2⁴).",
+        "- **Octal ↔ hexa:** no hay atajo directo: se pasa por binario.",
+        "",
+        "| Decimal | Binario | Octal | Hexa |",
+        "|---|---|---|---|",
+        "| 0 | 0000 | 0 | 0 |",
+        "| 5 | 0101 | 5 | 5 |",
+        "| 8 | 1000 | 10 | 8 |",
+        "| 10 | 1010 | 12 | A |",
+        "| 12 | 1100 | 14 | C |",
+        "| 15 | 1111 | 17 | F |",
+        "",
+        "# Parte fraccionaria",
+        "Para pasar la parte fraccionaria de decimal a binario se hacen **multiplicaciones sucesivas por 2**: la parte entera de cada resultado es el siguiente bit (leídos de arriba hacia abajo). Ejemplo: 0,375 → 0,75 (0) → 1,5 (1) → 1,0 (1) → **0,011₂**. Algunos decimales (como 0,1) dan infinitos bits: ahí aparece el error de representación."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "45 a binario",
+          "enunciado": ["Convertí **45₁₀** a binario."],
+          "resolucion": [
+            "```",
+            "45 ÷ 2 = 22  resto 1",
+            "22 ÷ 2 = 11  resto 0",
+            "11 ÷ 2 =  5  resto 1",
+            " 5 ÷ 2 =  2  resto 1",
+            " 2 ÷ 2 =  1  resto 0",
+            " 1 ÷ 2 =  0  resto 1",
+            "```",
+            "De abajo hacia arriba: **101101₂**. Verificación: 32 + 8 + 4 + 1 = 45."
+          ]
+        },
+        {
+          "titulo": "Binario a hexa",
+          "enunciado": ["Convertí **10110110₂** a hexadecimal."],
+          "resolucion": [
+            "Agrupamos de a 4 desde la derecha: **1011 0110**.",
+            "",
+            "1011 = 11 = B y 0110 = 6 → **B6₁₆**."
+          ]
+        },
+        {
+          "titulo": "Hexa a decimal",
+          "enunciado": ["Convertí **2F₁₆** a decimal."],
+          "resolucion": ["2·16¹ + F·16⁰ = 2·16 + 15·1 = 32 + 15 = **47**."]
+        }
+      ],
+      "practicar": [
+        { "texto": "Conversiones (fácil)", "tipo": "oc-bases", "nivel": 1 },
+        { "texto": "Conversiones (medio)", "tipo": "oc-bases", "nivel": 2 },
+        { "texto": "Conversiones (difícil)", "tipo": "oc-bases", "nivel": 3 }
+      ]
+    },
+    {
+      "id": "oc-bss-bcs",
+      "titulo": "Enteros: BSS y BCS",
+      "quests": ["Enteros: BSS y BCS"],
+      "teoria": [
+        "Con **n bits** hay 2ⁿ combinaciones posibles. Cada *sistema de representación* decide qué número significa cada combinación.",
+        "",
+        "# BSS: binario sin signo",
+        "Todos los bits son magnitud. Solo representa números **no negativos**.",
+        "",
+        "- Rango: **[0, 2ⁿ − 1]**. Con 8 bits: [0, 255].",
+        "",
+        "# BCS: binario con signo (signo y magnitud)",
+        "El bit de la izquierda es el **signo** (0 = positivo, 1 = negativo) y los otros n − 1 bits son la **magnitud** en BSS.",
+        "",
+        "- Rango: **[−(2ⁿ⁻¹ − 1), 2ⁿ⁻¹ − 1]**. Con 8 bits: [−127, 127].",
+        "- Tiene **dos ceros**: 0000 0000 (+0) y 1000 0000 (−0).",
+        "- Problema: para sumar hay que mirar los signos y decidir si sumar o restar las magnitudes. Por eso las computadoras usan Ca2.",
+        "",
+        "| Número | BSS (8 bits) | BCS (8 bits) |",
+        "|---|---|---|",
+        "| 5 | 0000 0101 | 0000 0101 |",
+        "| −5 | no se puede | 1000 0101 |",
+        "| 200 | 1100 1000 | no se puede (máx. 127) |"
+      ],
+      "ejemplos": [
+        {
+          "titulo": "−37 en BCS de 8 bits",
+          "enunciado": ["Representá **−37** en BCS con 8 bits."],
+          "resolucion": [
+            "- Signo negativo → **1**.",
+            "- Magnitud 37 en 7 bits: 37 = 32 + 4 + 1 → **0100101**.",
+            "",
+            "Resultado: **1010 0101**."
+          ]
+        },
+        {
+          "titulo": "Leer una cadena en BSS y en BCS",
+          "enunciado": ["¿Qué valor tiene **1000 1100** en BSS y en BCS?"],
+          "resolucion": [
+            "- **BSS:** 128 + 8 + 4 = **140**.",
+            "- **BCS:** el primer bit es 1 (negativo); la magnitud es 000 1100 = 12 → **−12**.",
+            "",
+            "La misma cadena significa cosas distintas según el sistema: por eso siempre hay que saber en qué sistema está."
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "BSS y BCS (fácil)", "tipo": "oc-representacion", "nivel": 1, "variante": "signo" },
+        { "texto": "BSS y BCS (difícil)", "tipo": "oc-representacion", "nivel": 3, "variante": "signo" }
+      ]
+    },
+    {
+      "id": "oc-complementos",
+      "titulo": "Enteros: complemento a 1 y complemento a 2",
+      "quests": ["Enteros: Ca1 y Ca2"],
+      "teoria": [
+        "En los dos sistemas los **positivos se escriben igual que en BSS** (con el bit de la izquierda en 0). Lo que cambia es cómo se escriben los negativos.",
+        "",
+        "# Ca1 (complemento a 1)",
+        "Un negativo −x se obtiene **invirtiendo todos los bits** de x.",
+        "",
+        "- Rango: **[−(2ⁿ⁻¹ − 1), 2ⁿ⁻¹ − 1]**. Con 8 bits: [−127, 127].",
+        "- Tiene **dos ceros**: 0000 0000 y 1111 1111.",
+        "",
+        "# Ca2 (complemento a 2)",
+        "Un negativo −x se obtiene **invirtiendo todos los bits de x y sumando 1**. Atajos equivalentes:",
+        "",
+        "- Calcular 2ⁿ − x y escribirlo en BSS.",
+        "- Copiar los bits de x desde la derecha **hasta el primer 1 inclusive**, e invertir el resto.",
+        "",
+        "Para **leer** una cadena en Ca2: el bit de la izquierda **pesa −2ⁿ⁻¹** y los demás suman como siempre.",
+        "",
+        "- Rango: **[−2ⁿ⁻¹, 2ⁿ⁻¹ − 1]**. Con 8 bits: [−128, 127]. Es asimétrico: hay un negativo más.",
+        "- Tiene **un solo cero**.",
+        "- La gran ventaja: **la suma es la misma que en BSS**. El mismo circuito sumador sirve para los dos sistemas."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "−37 en Ca1 y en Ca2 (8 bits)",
+          "enunciado": ["Representá **−37** en Ca1 y en Ca2 con 8 bits."],
+          "resolucion": [
+            "37 en 8 bits: **0010 0101**.",
+            "",
+            "- **Ca1:** invertimos → **1101 1010**.",
+            "- **Ca2:** invertimos y sumamos 1 → 1101 1010 + 1 = **1101 1011**.",
+            "",
+            "Comprobación Ca2: 2⁸ − 37 = 219 = 1101 1011 ✓"
+          ]
+        },
+        {
+          "titulo": "Leer una cadena en Ca2",
+          "enunciado": ["¿Qué número es **1110 0101** en Ca2?"],
+          "resolucion": [
+            "El bit de la izquierda pesa −128. El resto: 110 0101 = 64 + 32 + 4 + 1 = 101.",
+            "",
+            "−128 + 101 = **−27**."
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "Ca1 y Ca2 (medio)", "tipo": "oc-representacion", "nivel": 2, "variante": "complementos" },
+        { "texto": "Ca1 y Ca2 con otros tamaños", "tipo": "oc-representacion", "nivel": 3, "variante": "complementos" },
+        { "texto": "Todos los sistemas mezclados", "tipo": "oc-representacion", "nivel": 2 }
+      ]
+    },
+    {
+      "id": "oc-exceso",
+      "titulo": "Enteros: exceso",
+      "quests": ["Enteros: exceso"],
+      "teoria": [
+        "En **exceso 2ⁿ⁻¹** (exceso 128 con 8 bits) se guarda el número **sumándole el exceso** y escribiendo el resultado en BSS.",
+        "",
+        "- **Codificar:** v + 2ⁿ⁻¹, en BSS.",
+        "- **Decodificar:** leer en BSS y restar 2ⁿ⁻¹.",
+        "- Rango: **[−2ⁿ⁻¹, 2ⁿ⁻¹ − 1]**, igual que Ca2.",
+        "- Un solo cero: 1000 0000.",
+        "",
+        "Dato útil: la cadena en exceso 2ⁿ⁻¹ es la de **Ca2 con el primer bit invertido**.",
+        "",
+        "¿Para qué sirve? Los números quedan **ordenados igual que en BSS** (el más negativo es 0000 0000 y el más grande 1111 1111), así que compararlos es fácil. Por eso se usa para el **exponente en punto flotante**."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "−5 en exceso 128",
+          "enunciado": ["Representá **−5** en exceso 2⁷ (8 bits)."],
+          "resolucion": ["−5 + 128 = 123 → en BSS de 8 bits: **0111 1011**.", "", "En Ca2, −5 es 1111 1011: es la misma cadena con el primer bit invertido ✓"]
+        },
+        {
+          "titulo": "Decodificar en exceso",
+          "enunciado": ["¿Qué número es **1000 0011** en exceso 128?"],
+          "resolucion": ["En BSS vale 131. 131 − 128 = **3**."]
+        }
+      ],
+      "practicar": [
+        { "texto": "Exceso (medio)", "tipo": "oc-representacion", "nivel": 2, "variante": "exceso" },
+        { "texto": "Exceso con otros tamaños", "tipo": "oc-representacion", "nivel": 3, "variante": "exceso" }
+      ]
+    },
+    {
+      "id": "oc-aritmetica",
+      "titulo": "Aritmética binaria y flags",
+      "quests": ["Aritmética binaria", "Flags: Z, N, C y V"],
+      "teoria": [
+        "# Suma y resta bit a bit",
+        "Se opera columna por columna, de derecha a izquierda, como en decimal:",
+        "",
+        "| Suma | Resultado | Acarreo |",
+        "|---|---|---|",
+        "| 0 + 0 | 0 | 0 |",
+        "| 0 + 1 | 1 | 0 |",
+        "| 1 + 1 | 0 | 1 |",
+        "| 1 + 1 + 1 | 1 | 1 |",
+        "",
+        "En la resta, cuando arriba hay 0 y abajo 1, se pide **préstamo** (borrow) a la columna de la izquierda.",
+        "",
+        "La computadora hace **la misma cuenta** sin saber si los números son BSS o Ca2. Las **flags** le avisan al programa si el resultado sirve en cada interpretación.",
+        "",
+        "# Las flags",
+        "- **Z (cero):** 1 si el resultado son todos ceros.",
+        "- **N (negativo):** copia del bit de la izquierda del resultado (el signo en Ca2).",
+        "- **C (carry):** en la suma, el acarreo que **sale** de la última columna. En la resta, el **préstamo** (borrow): 1 si en BSS el minuendo era menor que el sustraendo. **Si C = 1, el resultado es incorrecto en BSS.**",
+        "- **V (overflow):** 1 si el resultado **no entra en el rango de Ca2**. **Si V = 1, el resultado es incorrecto en Ca2.**",
+        "",
+        "# Regla rápida para V",
+        "- **Suma:** V = 1 si los dos operandos tienen **el mismo signo** y el resultado tiene **signo distinto**. Si los signos de los operandos son distintos, nunca hay overflow.",
+        "- **Resta (A − B):** V = 1 si A y B tienen **signos distintos** y el resultado tiene **signo distinto al de A**."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Suma con overflow",
+          "enunciado": ["Resolvé **0110 1001 + 0011 0111** e indicá las flags."],
+          "resolucion": [
+            "```",
+            " 011111110   ← acarreos",
+            "  01101001",
+            "+ 00110111",
+            "  --------",
+            "  10100000",
+            "```",
+            "- Z = 0 (no es cero), N = 1 (empieza con 1).",
+            "- C = 0: no sale acarreo. En BSS: 105 + 55 = 160 ✓",
+            "- V = 1: dos positivos dieron un resultado negativo. En Ca2, 105 + 55 = 160 no entra en [−128, 127]."
+          ]
+        },
+        {
+          "titulo": "Resta con préstamo",
+          "enunciado": ["Resolvé **0011 1000 − 1001 1111** e indicá las flags."],
+          "resolucion": [
+            "Resultado: **1001 1001**. Z = 0, N = 1.",
+            "",
+            "- C = 1: en BSS 56 − 159 es negativo, no se puede → el resultado BSS es incorrecto.",
+            "- V = 1: en Ca2 es 56 − (−97) = 153, que no entra en [−128, 127]. Además A es positivo, B negativo y el resultado quedó negativo."
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "Sumas de 4 bits", "tipo": "oc-aritmetica", "nivel": 1 },
+        { "texto": "Sumas de 8 bits", "tipo": "oc-aritmetica", "nivel": 2, "variante": "suma" },
+        { "texto": "Restas de 8 bits", "tipo": "oc-aritmetica", "nivel": 2, "variante": "resta" },
+        { "texto": "Casos con overflow", "tipo": "oc-aritmetica", "nivel": 3 }
+      ]
+    },
+    {
+      "id": "oc-flotante",
+      "titulo": "Punto flotante",
+      "quests": ["Punto flotante"],
+      "teoria": [
+        "Con punto fijo, o se representan números muy grandes o números con muchos decimales, pero no las dos cosas. El **punto flotante** usa notación científica en base 2:",
+        "",
+        "```",
+        "N = (±) M × 2^E",
+        "```",
+        "",
+        "- **M (mantisa):** los dígitos significativos. Da la **precisión**.",
+        "- **E (exponente):** dónde va la coma. Da el **rango**. Se guarda en **exceso** para comparar fácil.",
+        "- **Normalizada:** la mantisa se ajusta para que no tenga ceros inútiles adelante (por ejemplo 1,xxx). Así cada número tiene una sola representación y se aprovechan todos los bits.",
+        "",
+        "# IEEE 754 simple precisión (32 bits)",
+        "| Signo | Exponente | Mantisa |",
+        "|---|---|---|",
+        "| 1 bit | 8 bits, exceso 127 | 23 bits |",
+        "",
+        "La mantisa se normaliza como **1,xxx** y el 1 de adelante **no se guarda** (bit implícito): se gana un bit de precisión.",
+        "",
+        "Cosas que hay que tener claras:",
+        "",
+        "- No todos los reales se pueden representar: hay **error de redondeo**. Por eso no conviene comparar reales con =.",
+        "- Más bits de exponente → más rango; más bits de mantisa → más precisión.",
+        "- Fijate en los apuntes de la cátedra el formato exacto que piden en los ejercicios (cantidad de bits y si la mantisa es fraccionaria o 1,xxx). La idea es siempre la misma."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "5,75 en IEEE 754 simple",
+          "enunciado": ["Representá **5,75** en IEEE 754 de 32 bits."],
+          "resolucion": [
+            "1. A binario: 5 = 101 y 0,75 = 0,11 → **101,11**.",
+            "2. Normalizamos: 101,11 = **1,0111 × 2²**.",
+            "3. Signo positivo → **0**.",
+            "4. Exponente 2 en exceso 127 → 129 → **1000 0001**.",
+            "5. Mantisa sin el 1 implícito: **0111** y completamos con ceros hasta 23 bits.",
+            "",
+            "```",
+            "0 10000001 01110000000000000000000",
+            "```",
+            "En hexa: **40B80000**."
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "Repasar exceso (lo usa el exponente)", "tipo": "oc-representacion", "nivel": 2, "variante": "exceso" }
+      ]
+    },
+    {
+      "id": "oc-boole",
+      "titulo": "Álgebra de Boole y compuertas",
+      "quests": ["Álgebra de Boole", "Compuertas lógicas"],
+      "teoria": [
+        "El álgebra de Boole trabaja con dos valores (0 y 1) y tres operaciones: **OR** (+), **AND** (·) y **NOT** (a'). Es la misma lógica de Matemática 1 con otra notación: + es ∨, · es ∧ y ' es ¬.",
+        "",
+        "# Propiedades más usadas",
+        "| Propiedad | Forma OR | Forma AND |",
+        "|---|---|---|",
+        "| Identidad | a + 0 = a | a · 1 = a |",
+        "| Dominación | a + 1 = 1 | a · 0 = 0 |",
+        "| Complemento | a + a' = 1 | a · a' = 0 |",
+        "| Idempotencia | a + a = a | a · a = a |",
+        "| Absorción | a + a·b = a | a · (a + b) = a |",
+        "| De Morgan | (a + b)' = a' · b' | (a · b)' = a' + b' |",
+        "| Distributiva | a + b·c = (a + b)·(a + c) | a·(b + c) = a·b + a·c |",
+        "",
+        "# Compuertas",
+        "| a | b | AND | OR | NAND | NOR | XOR |",
+        "|---|---|---|---|---|---|---|",
+        "| 0 | 0 | 0 | 0 | 1 | 1 | 0 |",
+        "| 0 | 1 | 0 | 1 | 1 | 0 | 1 |",
+        "| 1 | 0 | 0 | 1 | 1 | 0 | 1 |",
+        "| 1 | 1 | 1 | 1 | 0 | 0 | 0 |",
+        "",
+        "- **NOT** invierte. **XOR** da 1 cuando las entradas son distintas.",
+        "- **NAND** y **NOR** son **universales**: con solo una de ellas se puede armar cualquier circuito."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Simplificar una expresión",
+          "enunciado": ["Simplificá **a·b + a·b'**."],
+          "resolucion": ["Sacamos factor común a: a·(b + b'). Por complemento, b + b' = 1. Entonces a · 1 = **a**."]
+        },
+        {
+          "titulo": "Aplicar De Morgan",
+          "enunciado": ["Escribí **(a · b')'** sin el complemento afuera."],
+          "resolucion": ["De Morgan: (a · b')' = a' + (b')' = **a' + b**."]
+        }
+      ],
+      "practicar": [
+        { "texto": "Tablas de verdad (es la misma lógica)", "tipo": "mate-tablas", "nivel": 1 }
+      ]
+    },
+    {
+      "id": "oc-combinacionales",
+      "titulo": "Circuitos combinacionales",
+      "quests": ["Circuitos combinacionales"],
+      "teoria": [
+        "Un circuito **combinacional** es aquel cuya salida depende **solo de las entradas de ese momento** (no tiene memoria). Se describe con una tabla de verdad, una expresión booleana o un diagrama de compuertas, y se puede pasar de una forma a otra.",
+        "",
+        "# De la tabla a la expresión (suma de productos)",
+        "1. Mirá las filas donde la salida es **1**.",
+        "2. Para cada una, armá un producto (AND) con todas las entradas: la variable si vale 1, negada si vale 0.",
+        "3. Sumá (OR) todos esos productos.",
+        "4. Si podés, simplificá con las propiedades de Boole.",
+        "",
+        "# Circuitos clásicos",
+        "- **Semisumador:** suma dos bits. S = a XOR b, C = a · b.",
+        "- **Sumador completo:** suma dos bits y un acarreo de entrada. Encadenando n sumadores completos se suman números de n bits (como en la aritmética binaria).",
+        "- **Multiplexor:** elige cuál de varias entradas pasa a la salida, según unas líneas de selección.",
+        "- **Decodificador:** activa una sola de sus 2ⁿ salidas según el número de n bits de entrada."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Función mayoría",
+          "enunciado": ["Encontrá la expresión de un circuito de 3 entradas (a, b, c) cuya salida es 1 cuando **al menos dos** entradas valen 1."],
+          "resolucion": [
+            "Filas con salida 1: 011, 101, 110 y 111.",
+            "",
+            "```",
+            "S = a'bc + ab'c + abc' + abc",
+            "```",
+            "Simplificando (usando que abc se puede repetir, porque a + a = a): **S = ab + ac + bc**."
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "Sumas binarias (lo que hace un sumador)", "tipo": "oc-aritmetica", "nivel": 1 }
+      ]
+    },
+    {
+      "id": "oc-repaso",
+      "titulo": "Repaso de Organización",
+      "quests": ["Repaso y ejercicios"],
+      "teoria": [
+        "Checklist para el parcial:",
+        "",
+        "- Convertir entre bases 2, 8, 10 y 16 (y fracciones a binario).",
+        "- Rangos de BSS, BCS, Ca1, Ca2 y exceso con n bits, de memoria.",
+        "- Codificar y decodificar en cada sistema.",
+        "- Sumar y restar en binario y calcular Z, N, C y V, sabiendo qué significa cada una.",
+        "- Punto flotante: armar y leer una representación.",
+        "- Boole: simplificar y pasar de tabla a expresión y a circuito.",
+        "",
+        "Estrategia: practicá en **nivel difícil** con el combo. Si errás, leé la resolución y hacé otro del mismo tipo enseguida."
+      ],
+      "ejemplos": [],
+      "practicar": [
+        { "texto": "Conversiones (difícil)", "tipo": "oc-bases", "nivel": 3 },
+        { "texto": "Representación (difícil)", "tipo": "oc-representacion", "nivel": 3 },
+        { "texto": "Flags (difícil)", "tipo": "oc-aritmetica", "nivel": 3 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "formato": "estudio-rpg/lecciones@1",
+  "materia": "mate1",
+  "lecciones": [
+    {
+      "id": "mate-logica",
+      "titulo": "Lógica proposicional",
+      "quests": ["Lógica proposicional"],
+      "teoria": [
+        "Una **proposición** es una oración que es verdadera (V) o falsa (F), pero no las dos cosas. Se combinan con **conectivos**:",
+        "",
+        "| p | q | ¬p | p ∧ q | p ∨ q | p → q | p ↔ q |",
+        "|---|---|---|---|---|---|---|",
+        "| V | V | F | V | V | V | V |",
+        "| V | F | F | F | V | F | F |",
+        "| F | V | V | F | V | V | F |",
+        "| F | F | V | F | F | V | V |",
+        "",
+        "- **p → q** es falso **solo** cuando p es V y q es F. Si p es F, el condicional es V (sea lo que sea q).",
+        "- **p ↔ q** es V cuando p y q valen lo mismo.",
+        "",
+        "# Clasificación",
+        "- **Tautología:** siempre V (la última columna es toda V).",
+        "- **Contradicción:** siempre F.",
+        "- **Contingencia:** a veces V y a veces F.",
+        "",
+        "Con n variables la tabla tiene **2ⁿ filas**. Se completa de adentro hacia afuera: una columna por cada subfórmula.",
+        "",
+        "# Equivalencias que conviene saber",
+        "- **De Morgan:** ¬(p ∧ q) ≡ ¬p ∨ ¬q, y ¬(p ∨ q) ≡ ¬p ∧ ¬q.",
+        "- **Condicional:** p → q ≡ ¬p ∨ q.",
+        "- **Contrarrecíproco:** p → q ≡ ¬q → ¬p. (¡El **recíproco** q → p NO es equivalente!)",
+        "- **Negación del condicional:** ¬(p → q) ≡ p ∧ ¬q."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "¿Es tautología el modus ponens?",
+          "enunciado": ["Clasificá **((p → q) ∧ p) → q**."],
+          "resolucion": [
+            "| p | q | p → q | (p → q) ∧ p | ((p → q) ∧ p) → q |",
+            "|---|---|---|---|---|",
+            "| V | V | V | V | V |",
+            "| V | F | F | F | V |",
+            "| F | V | V | F | V |",
+            "| F | F | V | F | V |",
+            "",
+            "Toda la última columna es V → **tautología**."
+          ]
+        },
+        {
+          "titulo": "Negar un condicional",
+          "enunciado": ["Negá: «Si estudio, apruebo»."],
+          "resolucion": ["¬(p → q) ≡ p ∧ ¬q: **«Estudio y no apruebo»**. (No es «Si no estudio, no apruebo»: eso es el contrario, y no es la negación.)"]
+        }
+      ],
+      "practicar": [
+        { "texto": "Tablas de verdad (fácil)", "tipo": "mate-tablas", "nivel": 1 },
+        { "texto": "Tablas de verdad (medio)", "tipo": "mate-tablas", "nivel": 2 },
+        { "texto": "Tres variables", "tipo": "mate-tablas", "nivel": 3 }
+      ]
+    },
+    {
+      "id": "mate-cuantificadores",
+      "titulo": "Cuantificadores",
+      "quests": ["Cuantificadores"],
+      "teoria": [
+        "Una **función proposicional** P(x) es una oración con una variable: no es V ni F hasta que se reemplaza x por un elemento del **universo**. Por ejemplo, P(x): «x es par», en ℕ.",
+        "",
+        "Los **cuantificadores** la convierten en proposición:",
+        "",
+        "- **Universal ∀x: P(x)** («para todo x, P(x)»): es V si P vale para **todos** los elementos. Para mostrar que es F alcanza **un contraejemplo**.",
+        "- **Existencial ∃x: P(x)** («existe x tal que P(x)»): es V si P vale para **al menos uno**. Para mostrar que es V alcanza **un ejemplo**.",
+        "",
+        "# Negación",
+        "Se cambia el cuantificador y se niega la función:",
+        "",
+        "```",
+        "¬(∀x: P(x))  ≡  ∃x: ¬P(x)",
+        "¬(∃x: P(x))  ≡  ∀x: ¬P(x)",
+        "```",
+        "",
+        "El universo importa: «∃x: x² = 2» es F en ℚ y V en ℝ."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Valor de verdad y negación",
+          "enunciado": ["En ℕ = {1, 2, 3, …}: ¿es verdadera **∀x: x² ≥ x**? Escribí su negación."],
+          "resolucion": [
+            "Si x ≥ 1, entonces x · x ≥ x · 1 = x. Vale para todos → **V**.",
+            "",
+            "Negación: **∃x: x² < x** (que es F, como corresponde)."
+          ]
+        },
+        {
+          "titulo": "Un contraejemplo alcanza",
+          "enunciado": ["En ℤ: ¿es verdadera **∀x: x² > x**?"],
+          "resolucion": ["Con x = 1: 1 > 1 es F. Con un solo contraejemplo ya es **F**."]
+        }
+      ],
+      "practicar": []
+    },
+    {
+      "id": "mate-conjuntos",
+      "titulo": "Conjuntos",
+      "quests": ["Conjuntos"],
+      "teoria": [
+        "Un conjunto se define **por extensión** (listando: A = {1, 2, 3}) o **por comprensión** (con una propiedad: A = {x ∈ ℕ : x ≤ 3}).",
+        "",
+        "- **Pertenencia:** 2 ∈ A (un elemento está en un conjunto).",
+        "- **Inclusión:** {1, 2} ⊆ A (un conjunto está dentro de otro).",
+        "- **∅** es el conjunto vacío; **U** es el universal.",
+        "",
+        "# Operaciones",
+        "| Operación | Definición | Se queda con… |",
+        "|---|---|---|",
+        "| A ∪ B | x ∈ A ∨ x ∈ B | los que están en alguno |",
+        "| A ∩ B | x ∈ A ∧ x ∈ B | los que están en los dos |",
+        "| A − B | x ∈ A ∧ x ∉ B | los de A que no están en B |",
+        "| A △ B | (A − B) ∪ (B − A) | los que están en uno solo |",
+        "| Aᶜ | x ∈ U ∧ x ∉ A | los de U que no están en A |",
+        "",
+        "Cada operación es un conectivo lógico: por eso valen las mismas leyes, como **De Morgan**: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ.",
+        "",
+        "# Cardinal",
+        "- |A ∪ B| = |A| + |B| − |A ∩ B| (se resta lo que se contó dos veces).",
+        "- **Conjunto de partes:** si |A| = n, P(A) tiene **2ⁿ** subconjuntos.",
+        "- **Producto cartesiano:** A × B = {(a, b) : a ∈ A, b ∈ B}, con |A × B| = |A| · |B|."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Operaciones combinadas",
+          "enunciado": ["U = {1, …, 8}, A = {1, 2, 3, 4}, B = {3, 4, 5, 6}. Calculá **(A ∪ B)ᶜ** y **A △ B**."],
+          "resolucion": [
+            "- A ∪ B = {1, 2, 3, 4, 5, 6} → (A ∪ B)ᶜ = **{7, 8}**.",
+            "- A − B = {1, 2} y B − A = {5, 6} → A △ B = **{1, 2, 5, 6}**."
+          ]
+        }
+      ],
+      "practicar": [
+        { "texto": "Conjuntos (fácil)", "tipo": "mate-conjuntos", "nivel": 1 },
+        { "texto": "Con complemento y △", "tipo": "mate-conjuntos", "nivel": 2 },
+        { "texto": "Tres conjuntos", "tipo": "mate-conjuntos", "nivel": 3 }
+      ]
+    },
+    {
+      "id": "mate-relaciones",
+      "titulo": "Relaciones",
+      "quests": ["Relaciones"],
+      "teoria": [
+        "Una **relación** R de A en B es un subconjunto de A × B. Si (a, b) ∈ R se escribe a R b.",
+        "",
+        "Cuando R es una relación **en A** (de A en A), puede cumplir estas propiedades:",
+        "",
+        "| Propiedad | Definición |",
+        "|---|---|",
+        "| Reflexiva | para todo a: a R a |",
+        "| Simétrica | si a R b, entonces b R a |",
+        "| Antisimétrica | si a R b y b R a, entonces a = b |",
+        "| Transitiva | si a R b y b R c, entonces a R c |",
+        "",
+        "- **De equivalencia:** reflexiva, simétrica y transitiva. Parte a A en **clases de equivalencia** (grupos de elementos relacionados entre sí).",
+        "- **De orden:** reflexiva, antisimétrica y transitiva (como ≤ o la divisibilidad en ℕ).",
+        "",
+        "Ojo: simétrica y antisimétrica **no son opuestas**: una relación puede ser las dos cosas (la igualdad) o ninguna."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Analizar una relación",
+          "enunciado": ["En A = {1, 2, 3}, R = {(1,1), (2,2), (3,3), (1,2), (2,1)}. ¿Qué propiedades cumple?"],
+          "resolucion": [
+            "- **Reflexiva:** están (1,1), (2,2) y (3,3) ✓",
+            "- **Simétrica:** (1,2) y (2,1) están ✓",
+            "- **Antisimétrica:** ✗ (1 R 2 y 2 R 1, pero 1 ≠ 2).",
+            "- **Transitiva:** (1,2),(2,1) → (1,1) ✓ y (2,1),(1,2) → (2,2) ✓",
+            "",
+            "Es de **equivalencia**. Clases: **{1, 2}** y **{3}**."
+          ]
+        }
+      ],
+      "practicar": []
+    },
+    {
+      "id": "mate-lineal-cuadratica",
+      "titulo": "Funciones: lineal y cuadrática",
+      "quests": ["Función lineal", "Función cuadrática"],
+      "teoria": [
+        "Una **función** f: A → B asigna a **cada** elemento del dominio A **un único** elemento de B. La **imagen** es el conjunto de valores que realmente toma.",
+        "",
+        "- **Inyectiva:** elementos distintos tienen imágenes distintas.",
+        "- **Sobreyectiva:** la imagen es todo B.",
+        "- **Biyectiva:** las dos cosas (tiene inversa).",
+        "",
+        "# Función lineal: f(x) = m·x + b",
+        "- **m (pendiente):** cuánto sube y por cada 1 que avanza x. Con dos puntos: m = (y₂ − y₁) / (x₂ − x₁).",
+        "- **b (ordenada al origen):** donde corta al eje y.",
+        "- **Raíz:** x = −b / m (si m ≠ 0).",
+        "- Rectas **paralelas**: misma pendiente. **Perpendiculares**: m₁ · m₂ = −1.",
+        "",
+        "# Función cuadrática: f(x) = a·x² + b·x + c",
+        "- Gráfico: **parábola**; si a > 0 abre hacia arriba, si a < 0 hacia abajo.",
+        "- **Vértice:** xᵥ = −b / (2a), yᵥ = f(xᵥ). Eje de simetría: x = xᵥ.",
+        "- **Raíces:** x = (−b ± √(b² − 4ac)) / (2a).",
+        "- **Discriminante** Δ = b² − 4ac: si Δ > 0 hay dos raíces, si Δ = 0 una, si Δ < 0 ninguna real.",
+        "- Formas: polinómica a·x² + b·x + c, **canónica** a·(x − xᵥ)² + yᵥ y **factorizada** a·(x − x₁)·(x − x₂)."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Recta por dos puntos",
+          "enunciado": ["Encontrá la recta que pasa por **(1, 3)** y **(3, 7)** y su raíz."],
+          "resolucion": [
+            "m = (7 − 3) / (3 − 1) = 4 / 2 = 2.",
+            "",
+            "Con (1, 3): 3 = 2·1 + b → b = 1. Recta: **f(x) = 2x + 1**.",
+            "",
+            "Raíz: 2x + 1 = 0 → **x = −1/2**."
+          ]
+        },
+        {
+          "titulo": "Analizar una parábola",
+          "enunciado": ["Para **f(x) = x² − 4x + 3**, hallá raíces, vértice y forma canónica."],
+          "resolucion": [
+            "Raíces: x = (4 ± √(16 − 12)) / 2 = (4 ± 2) / 2 → **x₁ = 3, x₂ = 1**.",
+            "",
+            "Vértice: xᵥ = 4 / 2 = 2, yᵥ = 4 − 8 + 3 = −1 → **(2, −1)**.",
+            "",
+            "Canónica: **(x − 2)² − 1**. Factorizada: **(x − 1)(x − 3)**."
+          ]
+        }
+      ],
+      "practicar": []
+    },
+    {
+      "id": "mate-exp-log",
+      "titulo": "Funciones: exponencial y logarítmica",
+      "quests": ["Función exponencial", "Función logarítmica"],
+      "teoria": [
+        "# Exponencial: f(x) = aˣ (a > 0, a ≠ 1)",
+        "- Dominio ℝ, imagen (0, +∞). Pasa por (0, 1) porque a⁰ = 1.",
+        "- Si a > 1 es **creciente**; si 0 < a < 1, **decreciente**.",
+        "- Asíntota horizontal y = 0.",
+        "",
+        "# Logaritmo: la inversa de la exponencial",
+        "```",
+        "logₐ(x) = y   ⟺   aʸ = x",
+        "```",
+        "- Dominio (0, +∞): **no existe el logaritmo de 0 ni de negativos**. Imagen ℝ.",
+        "- Pasa por (1, 0). Asíntota vertical x = 0.",
+        "",
+        "# Propiedades",
+        "| Propiedad | Fórmula |",
+        "|---|---|",
+        "| Producto | logₐ(x·y) = logₐ x + logₐ y |",
+        "| Cociente | logₐ(x/y) = logₐ x − logₐ y |",
+        "| Potencia | logₐ(xⁿ) = n · logₐ x |",
+        "| Cambio de base | logₐ x = log x / log a |",
+        "",
+        "Al resolver ecuaciones con logaritmos, **verificá** que las soluciones queden dentro del dominio."
+      ],
+      "ejemplos": [
+        {
+          "titulo": "Ecuación exponencial",
+          "enunciado": ["Resolvé **2ˣ⁺¹ = 16**."],
+          "resolucion": ["16 = 2⁴, así que x + 1 = 4 → **x = 3**."]
+        },
+        {
+          "titulo": "Ecuación logarítmica",
+          "enunciado": ["Resolvé **log₂(x) + log₂(x − 2) = 3**."],
+          "resolucion": [
+            "Por la propiedad del producto: log₂(x · (x − 2)) = 3 → x² − 2x = 2³ = 8.",
+            "",
+            "x² − 2x − 8 = 0 → x = 4 o x = −2.",
+            "",
+            "x = −2 no sirve (log₂(−2) no existe). Solución: **x = 4**."
+          ]
+        }
+      ],
+      "practicar": []
+    },
+    {
+      "id": "mate-repaso",
+      "titulo": "Repaso de Matemática 1",
+      "quests": ["Repaso y ejercicios"],
+      "teoria": [
+        "Checklist para el parcial:",
+        "",
+        "- Tablas de verdad y equivalencias (De Morgan, condicional, contrarrecíproco).",
+        "- Negar proposiciones con cuantificadores.",
+        "- Operaciones entre conjuntos y cardinal de la unión.",
+        "- Propiedades de relaciones y clases de equivalencia.",
+        "- Funciones: dominio, imagen, raíces, vértice, inversa; ecuaciones exponenciales y logarítmicas.",
+        "",
+        "Recordá ajustar este plan con el programa oficial de la materia."
+      ],
+      "ejemplos": [],
+      "practicar": [
+        { "texto": "Tablas de verdad (difícil)", "tipo": "mate-tablas", "nivel": 3 },
+        { "texto": "Conjuntos (difícil)", "tipo": "mate-conjuntos", "nivel": 3 }
+      ]
+    }
+  ]
+}

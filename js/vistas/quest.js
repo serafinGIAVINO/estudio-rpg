@@ -11,6 +11,8 @@ import { debounce } from '../nucleo/util.js';
 import { abrirDialogo, confirmar, esc, colorSeguro } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { markdownAHTML } from '../ui/markdown.js';
+import { leccionDeQuest } from '../nucleo/lecciones.js';
+import { htmlLeccion } from './leccion.js';
 
 export function htmlQuest(perfil, q, { mostrarMateria = false } = {}) {
   const m = materiaPorId(perfil, q.materiaId);
@@ -75,10 +77,12 @@ export function abrirQuest(id) {
         <p class="dialogo__supra" style="--color-materia:${colorSeguro(m.color)}">${esc(m.nombre)} · ${q.hecha ? 'Completada' : `+${XP_POR_QUEST} XP al completarla`}</p>
         <h2 class="dialogo__titulo">${esc(q.titulo)}</h2>
 
-        <div class="pestanas" role="tablist" aria-label="Modo del apunte">
-          <button type="button" role="tab" class="pestana" aria-selected="true" data-pestana="escribir">Escribir</button>
+        <div class="pestanas" role="tablist" aria-label="Contenido de la quest">
+          <button type="button" role="tab" class="pestana" aria-selected="false" data-pestana="leccion" hidden>Lección</button>
+          <button type="button" role="tab" class="pestana" aria-selected="true" data-pestana="escribir">Mi apunte</button>
           <button type="button" role="tab" class="pestana" aria-selected="false" data-pestana="ver">Vista previa</button>
         </div>
+        <div class="leccion" hidden><p class="nota">Cargando la lección…</p></div>
         <div class="apunte">
           <textarea name="apunte" rows="11" aria-label="Apunte del tema"
             placeholder="Tu resumen del tema…&#10;&#10;# Idea principal&#10;- punto clave&#10;**importante**">${esc(q.apunte)}</textarea>
@@ -111,19 +115,37 @@ export function abrirQuest(id) {
         guardarApunte(id, area.value);
         aviso.textContent = 'Guardado ✓';
       }, 500);
+      let interactuo = false; // si ya tocaste algo, no te cambiamos de pestaña al llegar la lección
       area.addEventListener('input', () => {
+        interactuo = true;
         aviso.textContent = 'Escribiendo…';
         guardarDemorado();
       });
 
+      // Tres pestañas: Lección / Mi apunte / Vista previa.
+      const panelLeccion = dialogo.querySelector('.leccion');
+      const panelApunte = dialogo.querySelector('.apunte');
+      const mostrar = (cual) => {
+        for (const b of dialogo.querySelectorAll('[data-pestana]')) b.setAttribute('aria-selected', String(b.dataset.pestana === cual));
+        panelLeccion.hidden = cual !== 'leccion';
+        panelApunte.hidden = cual === 'leccion';
+        vista.innerHTML = cual === 'ver' ? (markdownAHTML(area.value) || '<p class="nota">Todavía no escribiste nada.</p>') : '';
+        vista.hidden = cual !== 'ver';
+        area.hidden = cual === 'ver';
+      };
       dialogo.querySelector('.pestanas').addEventListener('click', (e) => {
         const pestana = e.target.closest('[data-pestana]');
         if (!pestana) return;
-        const ver = pestana.dataset.pestana === 'ver';
-        for (const b of dialogo.querySelectorAll('[data-pestana]')) b.setAttribute('aria-selected', String(b === pestana));
-        vista.innerHTML = ver ? (markdownAHTML(area.value) || '<p class="nota">Todavía no escribiste nada.</p>') : '';
-        vista.hidden = !ver;
-        area.hidden = ver;
+        interactuo = true;
+        mostrar(pestana.dataset.pestana);
+      });
+
+      // La lección se descarga aparte (fetch). Si existe, aparece su pestaña y se abre primero.
+      leccionDeQuest(q).then((leccion) => {
+        if (!leccion || !dialogo.isConnected) return;
+        panelLeccion.innerHTML = htmlLeccion(leccion);
+        dialogo.querySelector('[data-pestana="leccion"]').hidden = false;
+        if (!interactuo && !q.apunte?.trim()) mostrar('leccion');
       });
 
       dialogo.querySelector('[data-accion="borrar"]').addEventListener('click', async () => {
