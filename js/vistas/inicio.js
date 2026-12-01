@@ -9,7 +9,7 @@ import { hoyISO, formatoMinutos, formatoLargo, diferenciaDias } from '../nucleo/
 import { semanaDelPlan, totalSemanas } from '../nucleo/plan.js';
 import { questsDeSemana, materiaPorId } from '../nucleo/consultas.js';
 import { proximoJefe, estadoJefe } from '../nucleo/jefes.js';
-import { esc, colorSeguro } from '../ui/dom.js';
+import { esc, colorSeguro, enlaceAyuda } from '../ui/dom.js';
 import { avatarSVG } from '../ui/avatar.js';
 import { icono, llamaSVG, jefeSVG } from '../ui/iconos.js';
 import { htmlBarra, animarBarras } from '../ui/barra.js';
@@ -135,6 +135,7 @@ export function renderInicio(raiz) {
       <div class="acciones-principales">
         <button type="button" class="boton boton--principal boton--grande" data-accion="registrar">${icono('mas')} Registrar sesión</button>
         <a class="boton boton--secundario ${perfil.foco ? 'boton--en-curso' : ''}" href="#/foco">${icono('reloj')} ${perfil.foco ? 'Seguir en Foco' : 'Modo concentración'}</a>
+        ${enlaceAyuda('Cada minuto de estudio da XP y la racha cuenta los días seguidos.', 'racha')}
       </div>
 
       ${htmlSemana(perfil, hoyISO())}

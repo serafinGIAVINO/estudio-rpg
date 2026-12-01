@@ -3,7 +3,7 @@
 import { perfilActual } from '../nucleo/estado.js';
 import { LOGROS, calcularEstadisticas } from '../nucleo/logros.js';
 import { formatoMinutos } from '../nucleo/fechas.js';
-import { esc } from '../ui/dom.js';
+import { esc, enlaceAyuda } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { htmlBarra, animarBarras } from '../ui/barra.js';
 
@@ -27,6 +27,8 @@ export function renderLogros(raiz) {
     ['Jefes vencidos', e.jefesVencidos],
     ['Racha récord', `${e.rachaMax} d`],
     ['Bloques de foco', e.pomodoros],
+    ['Ejercicios acertados', e.ejerciciosAcertados],
+    ['Cartas acertadas', e.cartasAcertadas],
   ];
 
   raiz.innerHTML = `
@@ -34,6 +36,7 @@ export function renderLogros(raiz) {
       <header class="pantalla__cabecera">
         <h1 class="titulo-pantalla">Logros</h1>
         <p class="pantalla__bajada"><span class="numero-pixel">${desbloqueados}/${LOGROS.length}</span> insignias desbloqueadas</p>
+        ${enlaceAyuda('Tus números y tus insignias, todo acá.', 'logros')}
       </header>
 
       <section class="estadisticas" aria-label="Estadísticas">

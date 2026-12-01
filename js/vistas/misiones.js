@@ -4,8 +4,7 @@
 import { perfilActual } from '../nucleo/estado.js';
 import { hoyISO, formatoCorto, formatoLargo, diferenciaDias } from '../nucleo/fechas.js';
 import { semanaDelPlan, totalSemanas, rangoDeSemana } from '../nucleo/plan.js';
-import { XP_POR_QUEST } from '../nucleo/xp.js';
-import { esc, colorSeguro } from '../ui/dom.js';
+import { esc, colorSeguro, enlaceAyuda } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { htmlBarra, animarBarras } from '../ui/barra.js';
 import { htmlQuest, conectarQuests, abrirNuevaQuest } from './quest.js';
@@ -81,7 +80,6 @@ function htmlPlan(perfil, hoy, semana) {
       <p class="plan-resumen__nombre">${esc(plan.nombre || 'Plan de estudio')}</p>
       <p class="plan-resumen__semana">${texto}</p>
       ${total ? htmlBarra({ clave: 'plan', valor, tipo: 'plan', etiqueta: 'Avance del plan', actual: Math.max(0, Math.min(semana, total)), max: total }) : ''}
-      <p class="nota">Cada tema tachado da <strong>+${XP_POR_QUEST} XP</strong>. El lápiz abre la lección del tema, tus apuntes y el botón para practicar.</p>
     </div>`;
 }
 
@@ -96,6 +94,7 @@ export function renderMisiones(raiz) {
     <div class="pantalla">
       <header class="pantalla__cabecera">
         <h1 class="titulo-pantalla">Misiones</h1>
+        ${enlaceAyuda('Tachá cada tema cuando lo termines; el lápiz abre su lección.', 'misiones')}
       </header>
       ${htmlPlan(perfil, hoy, semana)}
       ${perfil.materias.length > 1 ? `

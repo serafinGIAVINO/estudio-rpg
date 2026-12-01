@@ -10,7 +10,7 @@ import { registrarEjercicio } from '../nucleo/juego.js';
 import {
   tiposDeEjercicio, tipoPorId, generarEjercicio, corregir, NIVELES, XP_POR_NIVEL, MATERIAS_DE_EJERCICIOS,
 } from '../nucleo/ejercicios/index.js';
-import { esc, colorSeguro } from '../ui/dom.js';
+import { esc, colorSeguro, enlaceAyuda } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { markdownAHTML } from '../ui/markdown.js';
 
@@ -58,9 +58,7 @@ function htmlVestuario(perfil) {
     <div class="pantalla">
       <header class="pantalla__cabecera">
         <h1 class="titulo-pantalla">Entrenamiento</h1>
-        <p class="pantalla__bajada">Ejercicios generados al azar y corregidos al instante. Si te equivocás, ves la resolución paso a paso.
-          Cada acierto da XP en su materia: fácil <strong>${XP_POR_NIVEL[1]}</strong>, medio <strong>${XP_POR_NIVEL[2]}</strong>, difícil <strong>${XP_POR_NIVEL[3]}</strong>.</p>
-        <p class="nota">Aciertos totales: <strong>${e.aciertos}</strong> de ${e.intentos} · Mejor combo: <strong>x${e.mejorCombo}</strong></p>
+        ${enlaceAyuda('Ejercicios al azar, corregidos al instante y con la resolución paso a paso.', 'entrenar')}
       </header>
 
       <div class="chips chips--filtro" role="group" aria-label="Materia">

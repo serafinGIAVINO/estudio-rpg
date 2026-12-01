@@ -107,6 +107,17 @@ code {
 
 .nota { color: var(--texto-suave); font-size: .92rem; }
 
+/* Línea corta de ayuda con enlace a "Cómo funciona" */
+.ayuda-corta { color: var(--texto-suave); font-size: .92rem; }
+.ayuda-corta a { font-weight: 600; white-space: nowrap; }
+.acciones-principales .ayuda-corta { grid-column: 1 / -1; }
+
+.ayuda__seccion { scroll-margin-top: 76px; } /* que la barra de arriba no tape el título al saltar */
+.ayuda__seccion--destacada { --acento: var(--amarillo); animation: destacar 1.6s ease-out; }
+@keyframes destacar {
+  0%, 40% { border-color: var(--amarillo); box-shadow: 0 0 0 2px var(--sombra), 0 0 26px rgb(255 210 62 / .45); }
+}
+
 /* ---------- 3. Layout general ---------- */
 .app { min-height: 100dvh; }
 
@@ -1146,7 +1157,7 @@ kbd {
 /* ---------- 7. Pantallas más grandes ---------- */
 @media (min-width: 600px) {
   .acciones-principales { grid-template-columns: 2fr 1fr; }
-  .estadisticas { grid-template-columns: repeat(3, 1fr); }
+  .estadisticas { grid-template-columns: repeat(4, 1fr); }
   .vitrina { grid-template-columns: repeat(2, 1fr); }
   .jefe { grid-template-columns: 96px 1fr auto; grid-template-areas: "retrato info acciones"; }
   .jefe__acciones { flex-direction: column; align-items: flex-end; }

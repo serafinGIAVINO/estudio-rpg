@@ -19,6 +19,14 @@ export function colorSeguro(color, porDefecto = '#3ef0ff') {
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(color ?? '') ? color : porDefecto;
 }
 
+/**
+ * Línea corta de ayuda con enlace a "Cómo funciona" (a la sección indicada).
+ * `texto` es fijo (escrito en el código), no viene del usuario.
+ */
+export function enlaceAyuda(texto, seccion) {
+  return `<p class="ayuda-corta">${texto} <a href="#/ayuda?seccion=${encodeURIComponent(seccion)}">Cómo funciona →</a></p>`;
+}
+
 /** <option> para elegir materia. */
 export function opcionesMaterias(materias, seleccionada = null) {
   return materias.map((m) => `<option value="${esc(m.id)}" ${m.id === seleccionada ? 'selected' : ''}>${esc(m.nombre)}</option>`).join('');

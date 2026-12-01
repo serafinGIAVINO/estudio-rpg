@@ -7,7 +7,7 @@
 
 import { perfilActual } from '../nucleo/estado.js';
 import {
-  todosLosMazos, resumenMazo, armarSesion, prepararMazoImportado, INTERVALOS, XP_POR_CARTA,
+  todosLosMazos, resumenMazo, armarSesion, prepararMazoImportado, XP_POR_CARTA,
 } from '../nucleo/flashcards.js';
 import {
   responderCarta, crearMazo, agregarMazo, editarMazo, borrarMazo, agregarCarta, borrarCarta,
@@ -15,7 +15,7 @@ import {
 import { materiaPorId } from '../nucleo/consultas.js';
 import { hoyISO } from '../nucleo/fechas.js';
 import {
-  esc, colorSeguro, abrirDialogo, confirmar, leerArchivoJSON, opcionesMaterias,
+  esc, colorSeguro, abrirDialogo, confirmar, leerArchivoJSON, opcionesMaterias, enlaceAyuda,
 } from '../ui/dom.js';
 import { icono, jefeSVG } from '../ui/iconos.js';
 import { htmlBarra, animarBarras } from '../ui/barra.js';
@@ -69,9 +69,7 @@ function htmlLista(perfil, mazos) {
     <div class="pantalla">
       <header class="pantalla__cabecera">
         <h1 class="titulo-pantalla">Cartas</h1>
-        <p class="pantalla__bajada">Flashcards con <strong>repaso espaciado</strong>: si sabés una carta, sube de caja y vuelve más tarde
-          (${INTERVALOS.map((d, i) => `caja ${i + 1}: ${d} ${d === 1 ? 'día' : 'días'}`).join(' · ')}); si no, vuelve a la caja 1.
-          Cada acierto da <strong>${XP_POR_CARTA} XP</strong>.</p>
+        ${enlaceAyuda('Cada carta vuelve justo antes de que la olvides.', 'cartas')}
       </header>
 
       <section class="panel panel--hoy" aria-labelledby="titulo-hoy">

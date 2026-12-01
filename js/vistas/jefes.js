@@ -7,7 +7,9 @@ import { crearJefe, editarJefe, borrarJefe } from '../nucleo/juego.js';
 import { materiaPorId } from '../nucleo/consultas.js';
 import { XP_POR_MINUTO, VIDA_JEFE_POR_DEFECTO } from '../nucleo/xp.js';
 import { hoyISO, sumarDias, formatoLargo, formatoMinutos } from '../nucleo/fechas.js';
-import { abrirDialogo, confirmar, esc, colorSeguro, opcionesMaterias } from '../ui/dom.js';
+import {
+  abrirDialogo, confirmar, esc, colorSeguro, opcionesMaterias, enlaceAyuda,
+} from '../ui/dom.js';
 import { icono, jefeSVG } from '../ui/iconos.js';
 import { htmlBarra, animarBarras } from '../ui/barra.js';
 import { toast } from '../ui/fx.js';
@@ -111,7 +113,7 @@ export function renderJefes(raiz) {
     <div class="pantalla">
       <header class="pantalla__cabecera">
         <h1 class="titulo-pantalla">Jefes</h1>
-        <p class="pantalla__bajada">Cada parcial es un jefe. Su vida baja con la XP que ganás en esa materia hasta el día del parcial. Bajásela a cero y llegás preparado.</p>
+        ${enlaceAyuda('Cada parcial es un jefe: le bajás la vida estudiando esa materia.', 'jefes')}
       </header>
       <button type="button" class="boton boton--principal" data-accion="nuevo-jefe">${icono('calavera')} Invocar jefe</button>
       <div class="lista-jefes">

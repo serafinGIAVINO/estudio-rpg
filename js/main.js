@@ -29,6 +29,7 @@ import { renderLogros } from './vistas/logros.js';
 import { renderAjustes } from './vistas/ajustes.js';
 import { renderBienvenida } from './vistas/bienvenida.js';
 import { abrirJugadores } from './vistas/jugadores.js';
+import { renderAyuda } from './vistas/ayuda.js';
 import { renderEntrenamiento } from './vistas/entrenamiento.js';
 import { renderCartas } from './vistas/cartas.js';
 
@@ -49,6 +50,7 @@ const VISTAS = {
   foco: { titulo: 'Foco', icono: 'reloj', enNav: false, padre: 'inicio', render: renderFoco },
   jefes: { titulo: 'Jefes', icono: 'calavera', render: renderJefes },
   logros: { titulo: 'Logros', icono: 'trofeo', render: renderLogros },
+  ayuda: { titulo: 'Cómo funciona', icono: 'libro', render: renderAyuda },
   ajustes: { titulo: 'Ajustes', icono: 'engranaje', render: renderAjustes },
 };
 

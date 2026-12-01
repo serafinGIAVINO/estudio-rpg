@@ -7,7 +7,7 @@ import { aplicarPlan } from '../nucleo/plan.js';
 import { exportarTodo } from '../nucleo/almacenamiento.js';
 import { hoyISO } from '../nucleo/fechas.js';
 import {
-  esc, colorSeguro, confirmar, descargarJSON, leerArchivoJSON,
+  esc, colorSeguro, confirmar, descargarJSON, leerArchivoJSON, enlaceAyuda,
 } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { toast } from '../ui/fx.js';
@@ -30,7 +30,7 @@ export function renderAjustes(raiz) {
     <div class="pantalla ajustes">
       <header class="pantalla__cabecera">
         <h1 class="titulo-pantalla">Ajustes</h1>
-        <p class="pantalla__bajada">Materias, plan y backup de <strong>${esc(perfil.nombre)}</strong>. Los jugadores se manejan tocando tu nombre, arriba.</p>
+        ${enlaceAyuda('Materias, plan y backup. Para cambiar de jugador, tocá tu nombre arriba.', 'datos')}
       </header>
 
       <section class="panel" aria-labelledby="aj-materias">

@@ -9,7 +9,9 @@ import {
 import { materiaPorId, temasSugeridos } from '../nucleo/consultas.js';
 import { XP_POR_MINUTO } from '../nucleo/xp.js';
 import { formatoReloj } from '../nucleo/fechas.js';
-import { esc, colorSeguro, opcionesMaterias, confirmar } from '../ui/dom.js';
+import {
+  esc, colorSeguro, opcionesMaterias, confirmar, enlaceAyuda,
+} from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { toast } from '../ui/fx.js';
 import { prepararAudio, tocarCampana } from '../ui/sonido.js';
@@ -31,7 +33,7 @@ function renderConfiguracion(raiz, perfil) {
     <div class="pantalla">
       <header class="pantalla__cabecera">
         <h1 class="titulo-pantalla">Modo concentración</h1>
-        <p class="pantalla__bajada">Bloques de estudio con descanso. Al terminar cada bloque la sesión se registra sola y ganás la XP.</p>
+        ${enlaceAyuda('Al terminar cada bloque, la sesión se registra sola.', 'foco')}
       </header>
       <form class="panel formulario foco-config">
         <label class="campo"><span>Materia</span><select name="materia" required>${opcionesMaterias(perfil.materias, ultima)}</select></label>
@@ -54,7 +56,6 @@ function renderConfiguracion(raiz, perfil) {
         <p class="xp-previa">Bloque completo: <strong data-xp-bloque>${estudio * XP_POR_MINUTO}</strong> XP</p>
         <button type="submit" class="boton boton--principal boton--grande">▶ Empezar</button>
       </form>
-      <p class="nota">Podés cambiar de pestaña: el tiempo se calcula con la hora real. Si el celular suspende el navegador, el bloque se registra igual cuando vuelvas.</p>
     </div>`;
 
   const form = raiz.querySelector('form');
