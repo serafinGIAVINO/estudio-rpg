@@ -11,6 +11,14 @@ export function esc(texto) {
   }[c]));
 }
 
+/**
+ * Valida que un color sea "#rgb" o "#rrggbb". Los colores pueden venir de un JSON
+ * importado, así que no los metemos en el HTML sin revisar.
+ */
+export function colorSeguro(color, porDefecto = '#3ef0ff') {
+  return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(color ?? '') ? color : porDefecto;
+}
+
 /** <option> para elegir materia. */
 export function opcionesMaterias(materias, seleccionada = null) {
   return materias.map((m) => `<option value="${esc(m.id)}" ${m.id === seleccionada ? 'selected' : ''}>${esc(m.nombre)}</option>`).join('');
