@@ -473,6 +473,7 @@ input[type="color"] {
 .opcion { padding: 8px 12px; border: 2px solid var(--borde); margin-bottom: 8px; }
 .opcion:has(input:checked) { border-color: var(--magenta); background: rgb(255 62 165 / .08); }
 
+.fila-sonido { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
 .xp-previa { font-size: .95rem; color: var(--texto-suave); }
 .xp-previa strong { font-family: var(--fuente-pixel); font-size: .8rem; color: var(--amarillo); text-shadow: 0 0 8px rgb(255 210 62 / .5); }
 

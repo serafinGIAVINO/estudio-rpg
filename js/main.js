@@ -8,7 +8,6 @@
 
 import { on, perfilActual, activarPerfil } from './nucleo/estado.js';
 import { leerIndice, almacenamientoDisponible } from './nucleo/almacenamiento.js';
-import { listaJugadores } from './nucleo/perfiles.js';
 import { xpTotal, nivelDesdeXP } from './nucleo/xp.js';
 import { tickFoco, restanteMs } from './nucleo/pomodoro.js';
 import { materiaPorId } from './nucleo/consultas.js';
@@ -28,7 +27,8 @@ import { renderFoco } from './vistas/foco.js';
 import { renderJefes } from './vistas/jefes.js';
 import { renderLogros } from './vistas/logros.js';
 import { renderAjustes } from './vistas/ajustes.js';
-import { renderBienvenida, abrirNuevoJugador } from './vistas/bienvenida.js';
+import { renderBienvenida } from './vistas/bienvenida.js';
+import { abrirJugadores } from './vistas/jugadores.js';
 import { renderEntrenamiento } from './vistas/entrenamiento.js';
 import { renderCartas } from './vistas/cartas.js';
 
@@ -112,7 +112,7 @@ function dibujarBarraSuperior() {
   elBarra.innerHTML = `
     <a class="marca" href="#/inicio">Estudio<b>RPG</b></a>
     <a class="mini-foco" href="#/foco" hidden>${icono('reloj')}<span data-mini-foco></span></a>
-    <button type="button" class="jugador-chip" data-accion="cambiar-jugador" aria-label="Jugador ${esc(perfil.nombre)}, nivel ${nivel}. Cambiar de jugador">
+    <button type="button" class="jugador-chip" data-accion="jugadores" aria-haspopup="dialog" aria-label="Jugador ${esc(perfil.nombre)}, nivel ${nivel}. Jugadores">
       ${avatarSVG(nivel, { clase: 'avatar--mini' })}
       <span class="jugador-chip__nombre">${esc(perfil.nombre)}</span>
       <span class="jugador-chip__nivel">NV ${nivel}</span>
@@ -120,41 +120,9 @@ function dibujarBarraSuperior() {
   actualizarMiniFoco();
 }
 
-/** Diálogo rápido para cambiar de jugador desde la barra superior. */
-function abrirSelectorJugador() {
-  const actual = perfilActual();
-  abrirDialogo({
-    etiqueta: 'Cambiar de jugador',
-    html: `
-      <h2 class="dialogo__titulo">Jugadores</h2>
-      <ul class="lista-filas">
-        ${listaJugadores().map((j) => `
-          <li><button type="button" class="boton ${j.id === actual.id ? 'boton--secundario' : 'boton--fantasma'} boton--ancho" data-jugador="${esc(j.id)}">
-            ${icono('jugador')} ${esc(j.nombre)} ${j.id === actual.id ? '(jugando)' : ''}
-          </button></li>`).join('')}
-      </ul>
-      <div class="dialogo__acciones">
-        <button type="button" class="boton boton--fantasma" data-accion="nuevo">${icono('mas')} Nuevo jugador</button>
-        <button type="button" class="boton boton--fantasma" data-cerrar>Cerrar</button>
-      </div>`,
-    alAbrir: (dialogo) => {
-      dialogo.addEventListener('click', (e) => {
-        const boton = e.target.closest('[data-jugador]');
-        if (boton) {
-          dialogo.close();
-          if (boton.dataset.jugador !== actual.id) activarPerfil(boton.dataset.jugador);
-        }
-        if (e.target.closest('[data-accion="nuevo"]')) {
-          dialogo.close();
-          abrirNuevoJugador();
-        }
-      });
-    },
-  });
-}
-
+// El chip con tu nombre abre el diálogo de jugadores (cambiar, crear, renombrar, borrar).
 elBarra.addEventListener('click', (e) => {
-  if (e.target.closest('[data-accion="cambiar-jugador"]')) abrirSelectorJugador();
+  if (e.target.closest('[data-accion="jugadores"]')) abrirJugadores();
 });
 
 // ---------- Dibujo de la pantalla actual ----------

@@ -1,7 +1,7 @@
-// Ajustes: jugador y perfiles, materias, fechas del plan, modo concentración y backup.
+// Ajustes: lo que se configura poco. Materias, fechas del plan y backup.
+// (Los jugadores están en vistas/jugadores.js y la duración del Pomodoro en el formulario de Foco.)
 
-import { perfilActual, cambiar, activarPerfil } from '../nucleo/estado.js';
-import { listaJugadores, renombrarJugador, borrarJugador } from '../nucleo/perfiles.js';
+import { perfilActual, cambiar } from '../nucleo/estado.js';
 import { crearMateria, editarMateria, borrarMateria } from '../nucleo/juego.js';
 import { aplicarPlan } from '../nucleo/plan.js';
 import { exportarTodo } from '../nucleo/almacenamiento.js';
@@ -11,8 +11,7 @@ import {
 } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { toast } from '../ui/fx.js';
-import { tocarCampana } from '../ui/sonido.js';
-import { abrirNuevoJugador, importarBackupDesdeArchivo } from './bienvenida.js';
+import { importarBackupDesdeArchivo } from './bienvenida.js';
 
 const COLORES_SUGERIDOS = ['#3ef0ff', '#ff5fd2', '#ffd23e', '#4dff9a', '#8f5bff', '#ff8a3e', '#5b9dff'];
 
@@ -24,34 +23,15 @@ function hex6(color) {
 
 export function renderAjustes(raiz) {
   const perfil = perfilActual();
-  const jugadores = listaJugadores();
   const { plan } = perfil;
   const colorNuevo = COLORES_SUGERIDOS[perfil.materias.length % COLORES_SUGERIDOS.length];
 
   raiz.innerHTML = `
     <div class="pantalla ajustes">
-      <header class="pantalla__cabecera"><h1 class="titulo-pantalla">Ajustes</h1></header>
-
-      <section class="panel" aria-labelledby="aj-jugador">
-        <h2 class="titulo-seccion" id="aj-jugador">Jugador</h2>
-        <form class="fila-form" data-form="nombre">
-          <label class="campo"><span>Tu nombre</span><input name="nombre" value="${esc(perfil.nombre)}" required maxlength="30"></label>
-          <button type="submit" class="boton boton--secundario">Guardar</button>
-        </form>
-
-        <h3 class="subtitulo">Jugadores en este navegador</h3>
-        <ul class="lista-filas">
-          ${jugadores.map((j) => `
-            <li class="fila">
-              <span class="fila__nombre">${icono('jugador')} ${esc(j.nombre)}</span>
-              ${j.id === perfil.id
-                ? '<span class="insignia">Jugando</span>'
-                : `<button type="button" class="boton boton--fantasma boton--chico" data-usar-jugador="${esc(j.id)}">Cambiar</button>`}
-              <button type="button" class="boton-icono" data-borrar-jugador="${esc(j.id)}" aria-label="Borrar a ${esc(j.nombre)}">${icono('basura')}</button>
-            </li>`).join('')}
-        </ul>
-        <button type="button" class="boton boton--secundario" data-accion="nuevo-jugador">${icono('mas')} Nuevo jugador</button>
-      </section>
+      <header class="pantalla__cabecera">
+        <h1 class="titulo-pantalla">Ajustes</h1>
+        <p class="pantalla__bajada">Materias, plan y backup de <strong>${esc(perfil.nombre)}</strong>. Los jugadores se manejan tocando tu nombre, arriba.</p>
+      </header>
 
       <section class="panel" aria-labelledby="aj-materias">
         <h2 class="titulo-seccion" id="aj-materias">Materias</h2>
@@ -92,21 +72,6 @@ export function renderAjustes(raiz) {
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="aj-foco">
-        <h2 class="titulo-seccion" id="aj-foco">Modo concentración</h2>
-        <form class="formulario" data-form="foco">
-          <div class="fila-campos">
-            <label class="campo"><span>Estudio (min)</span><input name="estudio" type="number" min="1" max="180" required value="${perfil.ajustes.pomodoro.estudio}" inputmode="numeric"></label>
-            <label class="campo"><span>Descanso (min)</span><input name="descanso" type="number" min="0" max="60" required value="${perfil.ajustes.pomodoro.descanso}" inputmode="numeric"></label>
-          </div>
-          <label class="interruptor"><input type="checkbox" name="sonido" ${perfil.ajustes.sonido ? 'checked' : ''}><span>Sonido al terminar cada bloque</span></label>
-          <div class="fila-botones">
-            <button type="submit" class="boton boton--secundario">Guardar</button>
-            <button type="button" class="boton boton--fantasma" data-accion="probar-sonido">Probar sonido</button>
-          </div>
-        </form>
-      </section>
-
       <section class="panel panel--alerta" aria-labelledby="aj-backup">
         <h2 class="titulo-seccion" id="aj-backup">Backup</h2>
         <p>Tus datos viven <strong>solo en este navegador</strong>. Si borrás los datos de navegación, se pierden. Descargá un backup cada tanto (por ejemplo, los domingos) y guardalo en Drive.</p>
@@ -126,10 +91,6 @@ export function renderAjustes(raiz) {
     e.preventDefault();
     const form = e.target;
     switch (form.dataset.form) {
-      case 'nombre':
-        renombrarJugador(form.nombre.value.trim());
-        toast('Nombre guardado.', { tipo: 'exito' });
-        break;
       case 'materia':
         editarMateria(form.dataset.id, { nombre: form.nombre.value.trim(), color: form.color.value });
         toast('Materia guardada.', { tipo: 'exito' });
@@ -148,13 +109,6 @@ export function renderAjustes(raiz) {
         toast('Plan guardado.', { tipo: 'exito' });
         break;
       }
-      case 'foco':
-        cambiar((p) => {
-          p.ajustes.pomodoro = { estudio: Number(form.estudio.value), descanso: Number(form.descanso.value) };
-          p.ajustes.sonido = form.sonido.checked;
-        });
-        toast('Ajustes guardados.', { tipo: 'exito' });
-        break;
       default:
     }
   });
@@ -165,22 +119,11 @@ export function renderAjustes(raiz) {
     if (!el) return;
     const accion = el.dataset.accion;
 
-    if (accion === 'nuevo-jugador') abrirNuevoJugador();
-    if (accion === 'probar-sonido') tocarCampana('estudio');
     if (accion === 'elegir-plan') pantalla.querySelector('[data-archivo="plan"]').click();
     if (accion === 'elegir-backup') pantalla.querySelector('[data-archivo="backup"]').click();
     if (accion === 'exportar') {
       descargarJSON(exportarTodo(), `estudio-rpg-backup-${hoyISO()}.json`);
       toast('Backup descargado. Guardalo en un lugar seguro.', { tipo: 'exito' });
-    }
-
-    if (el.dataset.usarJugador) activarPerfil(el.dataset.usarJugador);
-
-    if (el.dataset.borrarJugador) {
-      const j = jugadores.find((x) => x.id === el.dataset.borrarJugador);
-      const ok = await confirmar(`Se borran TODOS los datos de ${j.nombre} en este navegador. Si los querés conservar, exportá un backup antes.`,
-        { titulo: `¿Borrar a ${j.nombre}?`, aceptar: 'Borrar jugador', peligro: true });
-      if (ok) borrarJugador(j.id);
     }
 
     if (el.dataset.borrarMateria) {

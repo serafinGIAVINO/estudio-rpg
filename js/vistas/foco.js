@@ -12,7 +12,7 @@ import { formatoReloj } from '../nucleo/fechas.js';
 import { esc, colorSeguro, opcionesMaterias, confirmar } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { toast } from '../ui/fx.js';
-import { prepararAudio } from '../ui/sonido.js';
+import { prepararAudio, tocarCampana } from '../ui/sonido.js';
 
 const RADIO = 45;
 const CIRCUNFERENCIA = 2 * Math.PI * RADIO;
@@ -44,10 +44,13 @@ function renderConfiguracion(raiz, perfil) {
           <label class="campo"><span>Estudio (min)</span><input name="estudio" type="number" min="1" max="180" required value="${estudio}" inputmode="numeric"></label>
           <label class="campo"><span>Descanso (min)</span><input name="descanso" type="number" min="0" max="60" required value="${descanso}" inputmode="numeric"></label>
         </div>
-        <label class="interruptor">
-          <input type="checkbox" name="sonido" ${perfil.ajustes.sonido ? 'checked' : ''}>
-          <span>Sonido suave al terminar cada bloque</span>
-        </label>
+        <div class="fila-sonido">
+          <label class="interruptor">
+            <input type="checkbox" name="sonido" ${perfil.ajustes.sonido ? 'checked' : ''}>
+            <span>Sonido suave al terminar cada bloque</span>
+          </label>
+          <button type="button" class="boton-texto" data-accion="probar-sonido">Probar</button>
+        </div>
         <p class="xp-previa">Bloque completo: <strong data-xp-bloque>${estudio * XP_POR_MINUTO}</strong> XP</p>
         <button type="submit" class="boton boton--principal boton--grande">▶ Empezar</button>
       </form>
@@ -60,6 +63,7 @@ function renderConfiguracion(raiz, perfil) {
       .map((t) => `<option value="${esc(t)}"></option>`).join('');
   };
   form.materia.addEventListener('change', actualizarTemas);
+  form.querySelector('[data-accion="probar-sonido"]').addEventListener('click', () => tocarCampana('estudio'));
   form.estudio.addEventListener('input', () => {
     raiz.querySelector('[data-xp-bloque]').textContent = (Number(form.estudio.value) || 0) * XP_POR_MINUTO;
   });
