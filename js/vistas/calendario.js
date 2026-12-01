@@ -11,7 +11,6 @@ import {
   hoyISO, sumarDias, lunesDe, diaSemana, desdeISO, mesCorto, formatoLargo, formatoMinutos,
 } from '../nucleo/fechas.js';
 import { esc, colorSeguro, confirmar } from '../ui/dom.js';
-import { abrirRegistrarSesion } from './sesion.js';
 
 const SEMANAS_ATRAS = 17;     // semanas anteriores a la actual que se muestran
 const SEMANAS_ADELANTE = 16;  // máximo hacia el futuro (para ver hasta el fin del plan)
@@ -50,8 +49,7 @@ function htmlDetalle(perfil, fecha) {
       <h3 class="detalle-dia__fecha">${formatoLargo(fecha)}${fecha === hoyISO() ? ' (hoy)' : ''}</h3>
       <span class="detalle-dia__total">${total ? formatoMinutos(total) : '—'}</span>
     </div>
-    ${lista}
-    <button type="button" class="boton boton--fantasma boton--chico" data-registrar-dia="${fecha}">+ Registrar en este día</button>`;
+    ${lista}`;
 }
 
 export function htmlCalendario(perfil) {
@@ -131,12 +129,6 @@ export function conectarCalendario(contenedor) {
       celda.classList.add('seleccionado');
       celda.setAttribute('aria-pressed', 'true');
       contenedor.querySelector('.detalle-dia').innerHTML = htmlDetalle(perfilActual(), diaSeleccionado);
-      return;
-    }
-
-    const registrar = e.target.closest('[data-registrar-dia]');
-    if (registrar) {
-      abrirRegistrarSesion({ fecha: registrar.dataset.registrarDia });
       return;
     }
 

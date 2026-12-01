@@ -132,6 +132,10 @@ code {
   letter-spacing: .04em;
   margin-right: auto;
   white-space: nowrap;
+  /* En pantallas angostas, si el temporizador está visible, el logo es lo primero que se achica */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: clip;
 }
 .marca b { color: var(--magenta); font-weight: 400; margin-left: 4px; text-shadow: 0 0 10px rgb(255 62 165 / .6); }
 
@@ -145,7 +149,10 @@ code {
   border: 2px solid var(--borde);
   cursor: pointer;
   max-width: 55vw;
+  min-width: 0;
+  flex: 0 1 auto;
 }
+.jugador-chip > .avatar, .jugador-chip__nivel { flex: none; }
 .jugador-chip:hover { border-color: var(--borde-fuerte); }
 .jugador-chip__nombre { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .jugador-chip__nivel { font-family: var(--fuente-pixel); font-size: 9px; color: var(--cian); white-space: nowrap; }
@@ -161,6 +168,7 @@ code {
   background: var(--cian);
   text-decoration: none;
   box-shadow: 0 0 14px rgb(62 240 255 / .45);
+  flex: none;
 }
 .mini-foco[hidden] { display: none; }
 .mini-foco--descanso { background: var(--verde); box-shadow: 0 0 14px rgb(77 255 154 / .4); }
@@ -264,6 +272,13 @@ code {
   filter: drop-shadow(0 0 3px var(--acento));
 }
 .panel__cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+/* Un panel entero que es un enlace (más fácil de tocar que un link chico) */
+.panel--enlace { display: block; color: inherit; text-decoration: none; transition: border-color .15s, transform .08s; }
+.panel--enlace:hover { color: inherit; border-color: var(--acento); }
+.panel--enlace:active { transform: translateY(2px); }
+/* .boton.boton--en-curso (dos clases) para ganarle a .boton--secundario, que está más abajo */
+.boton.boton--en-curso { color: var(--fondo); background: var(--cian); box-shadow: 0 4px 0 var(--sombra), 0 0 18px rgb(62 240 255 / .45); }
+.boton.boton--en-curso:hover { color: var(--fondo); background: #8ff7ff; }
 .panel__cabecera .titulo-seccion { margin-bottom: 8px; }
 .panel--alerta { --acento: var(--amarillo); }
 

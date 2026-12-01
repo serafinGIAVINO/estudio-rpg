@@ -70,10 +70,7 @@ function htmlSemana(perfil, hoy) {
 
   return `
     <section class="panel" aria-labelledby="titulo-semana">
-      <div class="panel__cabecera">
-        <h2 class="titulo-seccion" id="titulo-semana">${antesDeEmpezar ? 'Primera semana' : `Semana ${semana}${total ? ` de ${total}` : ''}`}</h2>
-        <a class="enlace-chico" href="#/misiones">Ver todo</a>
-      </div>
+      <h2 class="titulo-seccion" id="titulo-semana">${antesDeEmpezar ? 'Primera semana' : `Semana ${semana}${total ? ` de ${total}` : ''}`}</h2>
       ${antesDeEmpezar ? `<p class="nota">El plan arranca el ${formatoLargo(perfil.plan.inicio)} (en ${faltan} ${faltan === 1 ? 'día' : 'días'}). Podés adelantarte.</p>` : ''}
       ${quests.length
         ? `<p class="nota">${hechas} de ${quests.length} temas completados esta semana.</p>
@@ -84,22 +81,20 @@ function htmlSemana(perfil, hoy) {
 
 function htmlProximoJefe(perfil) {
   const jefe = proximoJefe(perfil);
+  // Todo el panel es un enlace a Jefes (más fácil de tocar que un link chico).
   if (!jefe) {
     return `
-      <section class="panel panel--jefe-vacio" aria-labelledby="titulo-jefe">
-        <h2 class="titulo-seccion" id="titulo-jefe">Próximo jefe</h2>
-        <p class="nota">No hay jefes a la vista. Cargá tus parciales en <a href="#/jefes">Jefes</a>.</p>
-      </section>`;
+      <a class="panel panel--enlace panel--jefe-vacio" href="#/jefes">
+        <h2 class="titulo-seccion">Próximo jefe</h2>
+        <p class="nota">No hay jefes a la vista. Tocá acá para cargar tus parciales →</p>
+      </a>`;
   }
   const e = estadoJefe(perfil, jefe);
   const m = materiaPorId(perfil, jefe.materiaId);
   const cuando = e.dias === 0 ? '¡Es hoy!' : e.dias === 1 ? 'Mañana' : `En ${e.dias} días`;
   return `
-    <section class="panel jefe-mini" style="--acento:${colorSeguro(m.color)}" aria-labelledby="titulo-jefe">
-      <div class="panel__cabecera">
-        <h2 class="titulo-seccion" id="titulo-jefe">Próximo jefe</h2>
-        <a class="enlace-chico" href="#/jefes">Ver jefes</a>
-      </div>
+    <a class="panel panel--enlace jefe-mini" href="#/jefes" style="--acento:${colorSeguro(m.color)}">
+      <h2 class="titulo-seccion">Próximo jefe</h2>
       <div class="jefe-mini__cuerpo">
         <div class="jefe-mini__retrato">${jefeSVG(colorSeguro(m.color))}</div>
         <div class="jefe-mini__info">
@@ -109,7 +104,7 @@ function htmlProximoJefe(perfil) {
           <p class="barra__pie"><span>${numero(e.vida)} / ${numero(jefe.vidaMax)} HP</span></p>
         </div>
       </div>
-    </section>`;
+    </a>`;
 }
 
 export function renderInicio(raiz) {
@@ -139,7 +134,7 @@ export function renderInicio(raiz) {
 
       <div class="acciones-principales">
         <button type="button" class="boton boton--principal boton--grande" data-accion="registrar">${icono('mas')} Registrar sesión</button>
-        <a class="boton boton--secundario" href="#/foco">${icono('reloj')} Modo concentración</a>
+        <a class="boton boton--secundario ${perfil.foco ? 'boton--en-curso' : ''}" href="#/foco">${icono('reloj')} ${perfil.foco ? 'Seguir en Foco' : 'Modo concentración'}</a>
       </div>
 
       ${htmlSemana(perfil, hoyISO())}

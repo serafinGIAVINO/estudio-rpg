@@ -37,13 +37,16 @@ import { renderCartas } from './vistas/cartas.js';
  *   1. crear js/vistas/algo.js con una función render(raiz, parametros)
  *   2. agregar una línea acá. La navegación se arma sola.
  * `principal: true` = aparece en la barra de abajo del celular; las demás van en "Más".
+ * `enNav: false`    = no aparece en la navegación (se abre desde otra pantalla).
+ * `padre`           = qué sección de la barra se marca cuando estás en esa pantalla.
  */
 const VISTAS = {
   inicio: { titulo: 'Inicio', icono: 'casa', principal: true, render: renderInicio },
   misiones: { titulo: 'Misiones', icono: 'bandera', principal: true, render: renderMisiones },
   entrenar: { titulo: 'Entrenar', icono: 'espada', principal: true, render: renderEntrenamiento },
   cartas: { titulo: 'Cartas', icono: 'cartas', principal: true, render: renderCartas },
-  foco: { titulo: 'Foco', icono: 'reloj', principal: true, render: renderFoco },
+  // Foco se abre desde Inicio (o desde el temporizador chiquito de arriba si hay un bloque en curso).
+  foco: { titulo: 'Foco', icono: 'reloj', enNav: false, padre: 'inicio', render: renderFoco },
   jefes: { titulo: 'Jefes', icono: 'calavera', render: renderJefes },
   logros: { titulo: 'Logros', icono: 'trofeo', render: renderLogros },
   ajustes: { titulo: 'Ajustes', icono: 'engranaje', render: renderAjustes },
@@ -69,19 +72,22 @@ function parametrosRuta() {
 
 // ---------- Barra superior y navegación ----------
 
+const enNavegacion = () => Object.entries(VISTAS).filter(([, v]) => v.enNav !== false);
+
 function dibujarNavegacion() {
-  elNav.innerHTML = `${Object.entries(VISTAS).map(([id, v]) => `
+  elNav.innerHTML = `${enNavegacion().map(([id, v]) => `
     <a class="nav__item ${v.principal ? '' : 'nav__item--secundario'}" href="#/${id}" data-ruta="${id}">${icono(v.icono)}<span>${v.titulo}</span></a>`).join('')}
     <button type="button" class="nav__item nav__mas" data-accion="mas" aria-haspopup="dialog">${icono('puntos')}<span>Más</span></button>`;
 }
 
 function marcarNavegacion(ruta) {
+  const seccion = VISTAS[ruta].padre ?? ruta; // en Foco se marca Inicio
   for (const a of elNav.querySelectorAll('a')) {
-    if (a.dataset.ruta === ruta) a.setAttribute('aria-current', 'page');
+    if (a.dataset.ruta === seccion) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
   // En el celu, si estás en una pantalla secundaria, se marca "Más".
-  elNav.querySelector('.nav__mas').classList.toggle('nav__mas--activo', !VISTAS[ruta].principal);
+  elNav.querySelector('.nav__mas').classList.toggle('nav__mas--activo', !VISTAS[seccion].principal);
 }
 
 /** Menú "Más" (celular): las pantallas que no entran en la barra de abajo. */
@@ -92,7 +98,7 @@ function abrirMenuMas() {
     html: `
       <h2 class="dialogo__titulo">Más</h2>
       <ul class="lista-filas">
-        ${Object.entries(VISTAS).filter(([, v]) => !v.principal).map(([id, v]) => `
+        ${enNavegacion().filter(([, v]) => !v.principal).map(([id, v]) => `
           <li><a class="boton boton--fantasma boton--ancho" href="#/${id}" data-cerrar>${icono(v.icono)} ${v.titulo}</a></li>`).join('')}
       </ul>`,
   });
@@ -110,7 +116,7 @@ function dibujarBarraSuperior() {
   }
   const nivel = nivelDesdeXP(xpTotal(perfil)).nivel;
   elBarra.innerHTML = `
-    <a class="marca" href="#/inicio">Estudio<b>RPG</b></a>
+    <span class="marca">Estudio<b>RPG</b></span>
     <a class="mini-foco" href="#/foco" hidden>${icono('reloj')}<span data-mini-foco></span></a>
     <button type="button" class="jugador-chip" data-accion="jugadores" aria-haspopup="dialog" aria-label="Jugador ${esc(perfil.nombre)}, nivel ${nivel}. Jugadores">
       ${avatarSVG(nivel, { clase: 'avatar--mini' })}
