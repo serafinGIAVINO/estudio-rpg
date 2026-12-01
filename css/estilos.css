@@ -208,7 +208,9 @@ code {
   outline: none;
 }
 
-.pantalla { display: grid; gap: 16px; }
+/* minmax(0, 1fr): sin esto, una tabla o un bloque de código ancho estira toda la columna
+   (y la página) en vez de hacer scroll dentro de su caja. */
+.pantalla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .pantalla__cabecera { display: grid; gap: 6px; }
 .pantalla__bajada { color: var(--texto-suave); max-width: 62ch; }
 
@@ -940,6 +942,88 @@ input[type="color"] {
 }
 .bienvenida__texto { color: var(--texto-suave); max-width: 40ch; }
 
+/* ---------- 5b. Versión 2: navegación "Más", tablas, entrenamiento ---------- */
+
+/* En el celu, las secciones secundarias van dentro de "Más" */
+.navegacion { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.nav__item--secundario { display: none; }
+.nav__mas { background: none; border: none; cursor: pointer; font: inherit; font-size: 11px; font-weight: 600; }
+.nav__mas--activo { color: var(--cian); box-shadow: inset 0 3px 0 var(--cian); }
+.dialogo--menu .lista-filas { margin: 0; }
+.dialogo--menu .boton .icono { width: 18px; height: 18px; }
+
+/* Tablas del markdown (con scroll horizontal propio si no entran) */
+.md-tabla { overflow-x: auto; }
+.md table { border-collapse: collapse; min-width: 100%; font-variant-numeric: tabular-nums; }
+.md th, .md td { padding: 6px 10px; border: 1px solid var(--borde); text-align: left; vertical-align: top; }
+.md th { color: var(--cian); background: rgb(62 240 255 / .06); }
+
+/* Chips que son radio buttons (nivel, flags, verdadero/falso) */
+.chip-radio { position: relative; display: inline-flex; cursor: pointer; }
+.chip-radio input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip-radio span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-weight: 700;
+  background: #080a15;
+  border: 2px solid var(--borde);
+}
+.chip-radio:hover span { border-color: var(--borde-fuerte); }
+.chip-radio input:checked + span {
+  color: var(--fondo);
+  background: var(--color-materia, var(--cian));
+  border-color: var(--color-materia, var(--cian));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-materia, var(--cian)) 60%, transparent);
+}
+.chip-radio input:focus-visible + span { outline: 2px solid var(--cian); outline-offset: 2px; }
+.chip-radio input:disabled + span { cursor: default; }
+
+/* Vestuario (elegir qué entrenar) */
+.lista-tipos { display: grid; gap: 16px; }
+.tipo-ejercicio { display: grid; gap: 12px; }
+.tipo-ejercicio__titulo { font-family: var(--fuente-pixel); font-size: 13px; line-height: 1.5; color: var(--color-materia); }
+.tipo-ejercicio__descripcion { color: var(--texto-suave); }
+.tipo-ejercicio .boton { justify-self: start; }
+
+/* Ejercicio */
+.entrenamiento__barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.entrenamiento__marcador { display: flex; gap: 16px; align-items: center; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.entrenamiento__marcador strong { color: var(--texto); }
+.combo { display: inline-flex; align-items: center; gap: 4px; font-family: var(--fuente-pixel); font-size: 11px; }
+.combo .icono { width: 14px; height: 14px; }
+.combo--encendido { color: var(--naranja); text-shadow: 0 0 10px rgb(255 154 62 / .7); }
+.combo--encendido .icono { animation: llamear .5s steps(2) infinite; }
+
+.ejercicio { display: grid; gap: 14px; }
+.ejercicio__supra { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-materia); }
+.ejercicio__titulo { font-family: var(--fuente-pixel); font-size: 14px; line-height: 1.5; }
+.ejercicio__enunciado { font-size: 1.08rem; }
+.ejercicio__enunciado pre { font-size: 1.15rem; }
+.ejercicio__form .boton--grande { justify-self: stretch; }
+.xp-previa-chica { font-size: 10px; opacity: .8; }
+.fila-opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }
+.campo--opciones .chips { gap: 6px; }
+.ejercicio input, .ejercicio textarea { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; letter-spacing: .04em; }
+.campo--ok input, .campo--ok textarea { border-color: var(--verde); background: rgb(77 255 154 / .06); }
+.campo--mal input, .campo--mal textarea { border-color: var(--rojo); background: rgb(255 77 106 / .06); }
+.campo--ok .chip-radio input:checked + span { background: var(--verde); border-color: var(--verde); }
+.campo--mal .chip-radio input:checked + span { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.campo--mal > legend, .campo--mal > span { color: var(--rojo); }
+.campo > .campo__correccion { font-size: .9rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--texto-suave); }
+.ejercicio, .resultado, .md { min-width: 0; }
+.campo__correccion strong { font-family: ui-monospace, Consolas, monospace; color: var(--verde); }
+
+.resultado { display: grid; gap: 12px; scroll-margin: 80px; }
+.resultado__titulo { font-family: var(--fuente-pixel); font-size: 13px; line-height: 1.5; }
+.resultado--bien { --acento: var(--verde); }
+.resultado--bien .resultado__titulo { color: var(--verde); text-shadow: 0 0 12px rgb(77 255 154 / .5); animation: aparecer-grande .4s cubic-bezier(.2, 1.4, .4, 1) both; }
+.resultado--mal { --acento: var(--rojo); }
+.resultado--mal .resultado__titulo { color: #ff9aac; }
+
 /* ---------- 6. Animaciones ---------- */
 @keyframes flotar-xp {
   0%   { opacity: 0; transform: translate(-50%, 12px) scale(.7); }
@@ -1005,6 +1089,9 @@ input[type="color"] {
     border: 2px solid transparent;
   }
   .nav__item:hover { border-color: var(--borde); }
+  .nav__item--secundario { display: flex; }
+  .nav__mas { display: none; }
+  .lista-tipos { grid-template-columns: repeat(2, 1fr); }
   .nav__item[aria-current="page"] { background: rgb(62 240 255 / .08); border-color: var(--cian); box-shadow: 0 0 14px rgb(62 240 255 / .2); }
   .sin-perfil .app { grid-template-columns: 1fr; }
   .vista { width: 100%; padding-bottom: 48px; }

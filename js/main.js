@@ -29,21 +29,22 @@ import { renderJefes } from './vistas/jefes.js';
 import { renderLogros } from './vistas/logros.js';
 import { renderAjustes } from './vistas/ajustes.js';
 import { renderBienvenida, abrirNuevoJugador } from './vistas/bienvenida.js';
+import { renderEntrenamiento } from './vistas/entrenamiento.js';
 
 /**
- * Registro de pantallas. Para sumar una nueva (por ejemplo, en la v2):
- *   1. crear js/vistas/combates.js con una función renderCombates(raiz)
+ * Registro de pantallas. Para sumar una nueva:
+ *   1. crear js/vistas/algo.js con una función render(raiz, parametros)
  *   2. agregar una línea acá. La navegación se arma sola.
+ * `principal: true` = aparece en la barra de abajo del celular; las demás van en "Más".
  */
 const VISTAS = {
-  inicio: { titulo: 'Inicio', icono: 'casa', render: renderInicio },
-  misiones: { titulo: 'Misiones', icono: 'bandera', render: renderMisiones },
-  foco: { titulo: 'Foco', icono: 'reloj', render: renderFoco },
+  inicio: { titulo: 'Inicio', icono: 'casa', principal: true, render: renderInicio },
+  misiones: { titulo: 'Misiones', icono: 'bandera', principal: true, render: renderMisiones },
+  entrenar: { titulo: 'Entrenar', icono: 'espada', principal: true, render: renderEntrenamiento },
+  foco: { titulo: 'Foco', icono: 'reloj', principal: true, render: renderFoco },
   jefes: { titulo: 'Jefes', icono: 'calavera', render: renderJefes },
   logros: { titulo: 'Logros', icono: 'trofeo', render: renderLogros },
   ajustes: { titulo: 'Ajustes', icono: 'engranaje', render: renderAjustes },
-  // v2 → combates: { titulo: 'Combates', icono: '…', render: renderCombates },
-  // v2 → entrenamiento: { titulo: 'Entrenar', icono: '…', render: renderEntrenamiento },
 };
 
 const elVista = document.getElementById('vista');
@@ -53,16 +54,23 @@ const elBarra = document.getElementById('barra-superior');
 let vistaActual = null;   // nombre de la pantalla que está dibujada
 let limpiarVista = null;  // función que devuelve una vista para limpiar (ej.: intervalos)
 
+/** "#/entrenar?tipo=oc-bases" → "entrenar" */
 function rutaActual() {
-  const ruta = location.hash.replace(/^#\/?/, '') || 'inicio';
+  const ruta = location.hash.replace(/^#\/?/, '').split('?')[0] || 'inicio';
   return VISTAS[ruta] ? ruta : 'inicio';
+}
+
+/** "#/entrenar?tipo=oc-bases&nivel=2" → URLSearchParams { tipo, nivel } */
+function parametrosRuta() {
+  return new URLSearchParams(location.hash.split('?')[1] ?? '');
 }
 
 // ---------- Barra superior y navegación ----------
 
 function dibujarNavegacion() {
-  elNav.innerHTML = Object.entries(VISTAS).map(([id, v]) => `
-    <a class="nav__item" href="#/${id}" data-ruta="${id}">${icono(v.icono)}<span>${v.titulo}</span></a>`).join('');
+  elNav.innerHTML = `${Object.entries(VISTAS).map(([id, v]) => `
+    <a class="nav__item ${v.principal ? '' : 'nav__item--secundario'}" href="#/${id}" data-ruta="${id}">${icono(v.icono)}<span>${v.titulo}</span></a>`).join('')}
+    <button type="button" class="nav__item nav__mas" data-accion="mas" aria-haspopup="dialog">${icono('puntos')}<span>Más</span></button>`;
 }
 
 function marcarNavegacion(ruta) {
@@ -70,7 +78,27 @@ function marcarNavegacion(ruta) {
     if (a.dataset.ruta === ruta) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
+  // En el celu, si estás en una pantalla secundaria, se marca "Más".
+  elNav.querySelector('.nav__mas').classList.toggle('nav__mas--activo', !VISTAS[ruta].principal);
 }
+
+/** Menú "Más" (celular): las pantallas que no entran en la barra de abajo. */
+function abrirMenuMas() {
+  abrirDialogo({
+    clase: 'dialogo--menu',
+    etiqueta: 'Más secciones',
+    html: `
+      <h2 class="dialogo__titulo">Más</h2>
+      <ul class="lista-filas">
+        ${Object.entries(VISTAS).filter(([, v]) => !v.principal).map(([id, v]) => `
+          <li><a class="boton boton--fantasma boton--ancho" href="#/${id}" data-cerrar>${icono(v.icono)} ${v.titulo}</a></li>`).join('')}
+      </ul>`,
+  });
+}
+
+elNav.addEventListener('click', (e) => {
+  if (e.target.closest('[data-accion="mas"]')) abrirMenuMas();
+});
 
 function dibujarBarraSuperior() {
   const perfil = perfilActual();
@@ -149,7 +177,7 @@ function mostrarVista({ enfocar = false } = {}) {
   const foco = mismaVista ? selectorDelFoco() : null;
 
   limpiarVista?.();
-  limpiarVista = VISTAS[ruta].render(elVista) ?? null;
+  limpiarVista = VISTAS[ruta].render(elVista, parametrosRuta()) ?? null;
 
   if (mismaVista) {
     window.scrollTo(0, scroll); // un redibujo no te tiene que mover de lugar

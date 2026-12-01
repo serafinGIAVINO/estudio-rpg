@@ -28,6 +28,8 @@ export function calcularEstadisticas(perfil) {
     jefesVencidos: perfil.jefes.filter((j) => j.vencidoEn).length,
     pomodoros: perfil.sesiones.filter((s) => s.origen === 'pomodoro').length,
     apuntes: perfil.quests.filter((q) => q.apunte?.trim()).length,
+    ejerciciosAcertados: perfil.entrenamiento?.aciertos ?? 0,
+    mejorCombo: perfil.entrenamiento?.mejorCombo ?? 0,
   };
 }
 
@@ -53,6 +55,10 @@ export const LOGROS = [
   { id: 'nivel-5', titulo: 'Estudioso', descripcion: 'Llegá al nivel 5.', icono: 'estrella', ...meta('nivel', 5) },
   { id: 'nivel-10', titulo: 'Adepto', descripcion: 'Llegá al nivel 10.', icono: 'estrella', ...meta('nivel', 10) },
   { id: 'primer-jefe', titulo: 'Cazador de jefes', descripcion: 'Vencé a tu primer jefe (parcial).', icono: 'calavera', ...meta('jefesVencidos', 1) },
+  // v2: entrenamiento
+  { id: 'primer-ejercicio', titulo: 'Primer golpe', descripcion: 'Resolvé bien tu primer ejercicio del entrenamiento.', icono: 'espada', ...meta('ejerciciosAcertados', 1) },
+  { id: 'ejercicios-50', titulo: 'Gimnasio mental', descripcion: 'Acertá 50 ejercicios.', icono: 'espada', ...meta('ejerciciosAcertados', 50) },
+  { id: 'combo-10', titulo: 'Combo x10', descripcion: 'Acertá 10 ejercicios seguidos sin errar.', icono: 'llama', ...meta('mejorCombo', 10) },
 ];
 
 export function logroCumplido(logro, estadisticas) {

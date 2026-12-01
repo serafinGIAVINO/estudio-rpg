@@ -1,8 +1,8 @@
 // Mini conversor de Markdown → HTML para los apuntes.
 //
 // Soporta:  # títulos (hasta ###), **negrita**, *cursiva*, `código`,
-//           listas con "- " o "1. ", citas con "> ", bloques ``` de código
-//           y enlaces [texto](https://...).
+//           listas con "- " o "1. ", citas con "> ", bloques ``` de código,
+//           tablas con | columnas | y enlaces [texto](https://...).
 //
 // SEGURIDAD: primero escapamos TODO el texto (los < pasan a &lt;) y recién después
 // agregamos nuestras propias etiquetas. Así es imposible que un apunte inyecte HTML.
@@ -27,6 +27,23 @@ export function markdownAHTML(texto) {
   let parrafo = [];
   let lista = null;          // 'ul' | 'ol' | null
   let codigo = null;         // líneas del bloque de código abierto, o null
+  let tabla = [];            // filas de la tabla que se está leyendo
+
+  // Una tabla son líneas "| a | b |". La segunda puede ser "|---|---|": marca la fila de títulos.
+  const cerrarTabla = () => {
+    if (!tabla.length) return;
+    const celdas = (fila) => fila.trim().replace(/^\||\|$/g, '').split('|').map((c) => enLinea(c.trim()));
+    const esSeparador = (fila) => /^\|[\s:|-]+\|$/.test(fila.trim());
+    const conTitulos = tabla.length > 1 && esSeparador(tabla[1]);
+    const filas = tabla.filter((f) => !esSeparador(f));
+    html += '<div class="md-tabla"><table>';
+    filas.forEach((fila, i) => {
+      const etiqueta = conTitulos && i === 0 ? 'th' : 'td';
+      html += `<tr>${celdas(fila).map((c) => `<${etiqueta}>${c}</${etiqueta}>`).join('')}</tr>`;
+    });
+    html += '</table></div>';
+    tabla = [];
+  };
 
   const cerrarParrafo = () => {
     if (parrafo.length) html += `<p>${parrafo.map(enLinea).join('<br>')}</p>`;
@@ -62,6 +79,13 @@ export function markdownAHTML(texto) {
       continue;
     }
 
+    if (/^\s*\|.*\|\s*$/.test(linea)) {
+      cerrarParrafo(); cerrarLista();
+      tabla.push(linea);
+      continue;
+    }
+    cerrarTabla();
+
     let m;
     if ((m = linea.match(/^(#{1,3})\s+(.*)$/))) {
       cerrarParrafo(); cerrarLista();
@@ -84,6 +108,7 @@ export function markdownAHTML(texto) {
     }
   }
   if (codigo) html += `<pre><code>${codigo.join('\n')}</code></pre>`;
+  cerrarTabla();
   cerrarParrafo();
   cerrarLista();
   return html;
