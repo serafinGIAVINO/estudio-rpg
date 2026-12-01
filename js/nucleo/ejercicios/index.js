@@ -6,6 +6,9 @@
 import './oc-bases.js';
 import './oc-representacion.js';
 import './oc-aritmetica.js';
+import './mate-logica.js';
+import './mate-conjuntos.js';
+import './cadp-programas.js';
 
 /**
  * Materias que tienen ejercicios. El id coincide con el de las materias del plan
